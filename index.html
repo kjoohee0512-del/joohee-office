@@ -628,8 +628,8 @@
   }
   .hq-lift{position:absolute;left:76.4%;top:58%;width:12.8%;height:22%;z-index:5;
     appearance:none;border:0;background:transparent;border-radius:9px;cursor:pointer;
-    opacity:0;pointer-events:none;transition:background .2s;}
-  .map-wrap[data-theme="hq3f"] .hq-lift{pointer-events:auto;}
+    opacity:0;pointer-events:none;visibility:hidden;transition:background .2s;}
+  .map-wrap[data-theme="hq3f"] .hq-lift{pointer-events:auto;visibility:visible;}
   .hq-lift:active{background:rgba(255,230,170,.14);}
   .hq-say{
     position:absolute;left:50%;bottom:100%;transform:translate(-50%,-2px);white-space:nowrap;z-index:2;
@@ -664,9 +664,9 @@
     position:absolute;left:27.2%;top:82.6%;transform:translate(-50%,-50%);z-index:6;
     appearance:none;border:0;background:none;padding:2px;cursor:pointer;
     font-size:15px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
-    opacity:0;pointer-events:none;transition:opacity .5s ease, transform .14s;
+    opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s ease, transform .14s;
   }
-  .map-wrap[data-theme="hq3f"] .hq-mail{opacity:1;pointer-events:auto;}
+  .map-wrap[data-theme="hq3f"] .hq-mail{opacity:1;pointer-events:auto;visibility:visible;}
   .hq-mail:active{transform:translate(-50%,-50%) scale(.9);}
   .hq-mail .n{position:absolute;right:0;top:0;width:6px;height:6px;border-radius:50%;
     background:#FF5D5D;box-shadow:0 0 5px rgba(255,90,90,.9);animation:pulse 2.2s infinite;}
@@ -696,6 +696,8 @@
     filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
   }
   .map-wrap[data-theme="hq3f"].bday .hq-cake{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  .hq-cake .hq-say{top:100%;bottom:auto;transform:translate(-50%,2px);}
+  .hq-cake .hq-say:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:rgba(255,250,240,.97);}
 
   /* ⑥ 3층 사장실 배지 */
   .badge-ceo{
