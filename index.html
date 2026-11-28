@@ -3097,7 +3097,7 @@
     return null;
   }
   function hideRfChats(){ rfChats.forEach(function(el){ el.classList.remove('show'); }); }
-  function stopRfChats(){ chatSeq++; hideRfChats(); }
+  function stopRfChats(){ chatSeq = (chatSeq || 0) + 1; hideRfChats(); }
   function rfChatLive(){
     return motionOn && !reduced && bubblesOn && !document.hidden &&
       state.theme === 'hq3f' && state.floor === '2F' && state.hqPhase !== 'patrol';
@@ -3122,7 +3122,7 @@
     return picked;
   }
   function rfChatTick(){
-    chatSeq++;
+    chatSeq = (chatSeq || 0) + 1;
     var seq = chatSeq;
     hideRfChats();
     if(rfChatLive()){
