@@ -235,6 +235,17 @@
     position:relative;
     overflow:visible;
   }
+  /* 모바일 풀블리드 — 사옥 맵을 화면 폭에 꽉 차게 */
+  .map-card{
+    margin-left:-16px;margin-right:-16px;
+    padding:0;
+    border:0;border-radius:0;background:transparent;box-shadow:none;
+  }
+  .map-card .map-wrap{border-radius:0;}
+  .map-card .hq-floors{margin-top:2px;}
+  @media (min-width:431px){
+    .map-card{margin-left:-16px;margin-right:-16px;}
+  }
   .map-wrap{
     position:relative;
     width:100%;
@@ -753,18 +764,20 @@
     animation:hqBreath 4.2s ease-in-out infinite;}
   /* 자리별 — 노트북 화면 반짝임 + 타닥타닥 타이핑 */
   .hq-seat{position:absolute;transform:translate(-50%,-50%);width:0;height:0;}
-  .hq-seat .scr{position:absolute;left:50%;top:50%;width:26px;height:11px;margin:-5.5px 0 0 -13px;border-radius:4px;
+  .hq-seat .scr{position:absolute;left:50%;top:50%;width:30px;height:12px;margin:-6px 0 0 -15px;border-radius:4px;
     background:radial-gradient(ellipse at 50% 50%, rgba(255,242,204,.62) 0%, rgba(255,222,150,.26) 46%, rgba(255,208,120,0) 78%);
     animation:screenPulse 2.7s ease-in-out infinite;}
   .hq-seat .tap{position:absolute;left:50%;top:50%;display:flex;gap:1.6px;align-items:flex-end;
     transform:translate(-50%,-50%);height:5px;}
-  .hq-seat .tap i{display:block;width:2px;height:2px;border-radius:50%;background:#FFF0C0;
+  .hq-seat .tap i{display:block;width:2.4px;height:2.4px;border-radius:50%;background:#FFF0C0;
     box-shadow:0 0 4px rgba(255,222,150,.95);animation:tapDot .86s ease-in-out infinite;}
   .hq-seat .tap i:nth-child(2){animation-delay:.14s;}
   .hq-seat .tap i:nth-child(3){animation-delay:.28s;}
   .hq-seat .tap i:nth-child(4){animation-delay:.42s;}
-  .hq-seat .fly{position:absolute;left:50%;top:50%;font-size:7.6px;font-style:normal;line-height:1;opacity:0;
+  .hq-seat .fly{position:absolute;left:50%;top:50%;font-size:8.4px;font-style:normal;line-height:1;opacity:0;
     filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));animation:typeFly 3.4s ease-in-out infinite;}
+  .map-wrap.floor-focus .hq-seat .fly{font-size:9.6px;}
+  .map-wrap.floor-focus .hq-parts i{font-size:7px;}
   @keyframes tapDot{
     0%,64%,100%{opacity:.32;transform:translateY(0) scale(.85);}
     30%{opacity:1;transform:translateY(-2.4px) scale(1.25);}
@@ -2030,7 +2043,7 @@
       img:'./assets/map-hq3f.jpg',
       imgEmpty:'./assets/map-hq3f-empty.jpg',
       alt:'눈 내리는 유럽 거리의 3층 겨울 사옥: 3층 주희 사장실에 옆모습으로 앉은 주희님, 2층 시바견 뚜뚜의 지휘실과 동물 친구들의 책상, 1층 essential; 재즈 스크린과 라운지, 오른쪽 유리 엘리베이터',
-      badges:{ceo:[44.5,10.5],hq:[26,31],board:[47,31],brief:[67,31],career:[17.5,54.4],clean:[38,54.4],billing:[57,54.4],travel:[15.5,74.6],lounge:[32,74.6]}
+      badges:{ceo:[44.5,10.5],hq:[26,31],board:[47,31],brief:[67,31],career:[17.5,56.8],clean:[38,56.8],billing:[57,56.8],travel:[15.5,74.6],lounge:[32,74.6]}
     }
   };
   var THEME_STORE = 'joohee-office-theme-v2';
