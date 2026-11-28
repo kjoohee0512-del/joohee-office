@@ -415,6 +415,93 @@
 
   /* weather effects */
   .wx{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .65s ease;overflow:hidden;}
+
+  /* 비·눈은 실내가 아니라 건물 바깥(외곽 배경 · 창문 너머)에만 내리게 마스킹 */
+  .wx-snow, .wx-rain{
+    -webkit-mask-image:
+      linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%),
+      linear-gradient(0deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%),
+      linear-gradient(90deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%),
+      linear-gradient(270deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%);
+    -webkit-mask-size:100% 12%,100% 12%,12% 100%,12% 100%;
+    -webkit-mask-position:0 0,0 100%,0 0,100% 0;
+    -webkit-mask-repeat:no-repeat;
+    mask-image:
+      linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%),
+      linear-gradient(0deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%),
+      linear-gradient(90deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%),
+      linear-gradient(270deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%);
+    mask-size:100% 12%,100% 12%,12% 100%,12% 100%;
+    mask-position:0 0,0 100%,0 0,100% 0;
+    mask-repeat:no-repeat;
+  }
+  /* 🏢 주희 사옥: 사옥 본체 실내는 완전히 가리고, 거리·옥상 하늘·3층 아치 창문 너머에만 */
+  .map-wrap[data-theme="hq3f"] .wx-snow,
+  .map-wrap[data-theme="hq3f"] .wx-rain{
+    -webkit-mask-image:
+      linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(270deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 16%,#000 100%),
+      linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 16%,#000 100%);
+    -webkit-mask-size:100% 6%,100% 13%,16% 100%,12% 100%,6% 15%,10.5% 16%;
+    -webkit-mask-position:0 0,0 100%,0 0,100% 0,35% 8.5%,48% 8%;
+    -webkit-mask-repeat:no-repeat;
+    mask-image:
+      linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(270deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 16%,#000 100%),
+      linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 16%,#000 100%);
+    mask-size:100% 6%,100% 13%,16% 100%,12% 100%,6% 15%,10.5% 16%;
+    mask-position:0 0,0 100%,0 0,100% 0,35% 8.5%,48% 8%;
+    mask-repeat:no-repeat;
+  }
+  /* 다른 테마: 중앙 실내 대신 외곽과 창가 위주 */
+  .map-wrap[data-theme="xmas"] .wx-snow,
+  .map-wrap[data-theme="xmas"] .wx-rain{
+    -webkit-mask-image:
+      linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(270deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 14%,#000 86%,rgba(0,0,0,0) 100%);
+    -webkit-mask-size:100% 9%,100% 11%,7% 100%,6% 100%,13% 30%;
+    -webkit-mask-position:0 0,0 100%,0 0,100% 0,83% 12%;
+    -webkit-mask-repeat:no-repeat;
+    mask-image:
+      linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(270deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 14%,#000 86%,rgba(0,0,0,0) 100%);
+    mask-size:100% 9%,100% 11%,7% 100%,6% 100%,13% 30%;
+    mask-position:0 0,0 100%,0 0,100% 0,83% 12%;
+    mask-repeat:no-repeat;
+  }
+  .map-wrap[data-theme="sakura"] .wx-snow,
+  .map-wrap[data-theme="sakura"] .wx-rain{
+    -webkit-mask-image:
+      linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(270deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 10%,#000 88%,rgba(0,0,0,0) 100%);
+    -webkit-mask-size:100% 7%,100% 9%,7% 100%,5% 100%,26% 46%;
+    -webkit-mask-position:0 0,0 100%,0 0,100% 0,70% 9%;
+    -webkit-mask-repeat:no-repeat;
+    mask-image:
+      linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(270deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
+      linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 10%,#000 88%,rgba(0,0,0,0) 100%);
+    mask-size:100% 7%,100% 9%,7% 100%,5% 100%,26% 46%;
+    mask-position:0 0,0 100%,0 0,100% 0,70% 9%;
+    mask-repeat:no-repeat;
+  }
   .map-wrap.wx-snow .wx-snow{opacity:1;}
   .map-wrap.wx-rain .wx-rain{opacity:1;}
   .map-wrap.wx-sun .wx-sun{opacity:1;}
@@ -1978,7 +2065,7 @@
     if(!snow || !rain || !stars || !sky) return;
     if(snow.children.length) return;
     var i, el, size;
-    for(i = 0; i < 34; i++){
+    for(i = 0; i < 48; i++){
       el = document.createElement('i');
       el.className = 'flake';
       size = (2.4 + Math.random() * 4.6).toFixed(1);
@@ -1991,7 +2078,7 @@
       el.style.setProperty('--drift', Math.round(Math.random() * 44 - 22) + 'px');
       snow.appendChild(el);
     }
-    for(i = 0; i < 30; i++){
+    for(i = 0; i < 38; i++){
       el = document.createElement('i');
       el.className = 'drop';
       el.style.left = (Math.random() * 108 - 4).toFixed(2) + '%';
