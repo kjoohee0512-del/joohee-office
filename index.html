@@ -519,7 +519,7 @@
     100%{transform:translate3d(var(--drift,14px),var(--dist,520px),0);}
   }
   .drop{
-    position:absolute;top:-14%;width:1.8px;height:13px;border-radius:2px;
+    position:absolute;top:-14%;width:2.2px;height:16px;border-radius:2px;
     background:linear-gradient(180deg,rgba(226,242,255,0) 0%,rgba(226,242,255,.95) 60%,rgba(196,222,246,.9) 100%);
     box-shadow:0 0 2px rgba(96,132,168,.5),0 0 7px rgba(220,238,255,.35);
     animation:rainfall linear infinite;
@@ -2065,7 +2065,7 @@
     if(!snow || !rain || !stars || !sky) return;
     if(snow.children.length) return;
     var i, el, size;
-    for(i = 0; i < 48; i++){
+    for(i = 0; i < 60; i++){
       el = document.createElement('i');
       el.className = 'flake';
       size = (2.4 + Math.random() * 4.6).toFixed(1);
@@ -2078,7 +2078,7 @@
       el.style.setProperty('--drift', Math.round(Math.random() * 44 - 22) + 'px');
       snow.appendChild(el);
     }
-    for(i = 0; i < 38; i++){
+    for(i = 0; i < 56; i++){
       el = document.createElement('i');
       el.className = 'drop';
       el.style.left = (Math.random() * 108 - 4).toFixed(2) + '%';
