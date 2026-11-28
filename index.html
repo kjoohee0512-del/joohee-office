@@ -3096,7 +3096,7 @@
     for(var i = 0; i < rfChats.length; i++){ if(rfChats[i].dataset.char === key) return rfChats[i]; }
     return null;
   }
-  function hideRfChats(){ rfChats.forEach(function(el){ el.classList.remove('show'); }); }
+  function hideRfChats(){ if(!rfChats) return; rfChats.forEach(function(el){ el.classList.remove('show'); }); }
   function stopRfChats(){ chatSeq = (chatSeq || 0) + 1; hideRfChats(); }
   function rfChatLive(){
     return motionOn && !reduced && bubblesOn && !document.hidden &&
