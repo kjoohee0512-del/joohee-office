@@ -7,9 +7,12 @@
 </style></head>
 <body>
 <div class="bar">390×844 harness · <a style="color:#9cf" href="p390.html?s=430">430</a> · <a style="color:#9cf" href="p390.html">390</a></div>
-<iframe id="f" src="index.html"></iframe>
+<iframe id="f"></iframe>
 <script>
   var q = location.search.match(/s=(\d+)/);
-  if (q) { var f = document.getElementById('f'); f.style.width = q[1] + 'px'; }
+  var f = document.getElementById('f');
+  f.style.width = (q ? q[1] : 390) + 'px';
+  f.style.height = '844px';
+  f.src = 'index.html?v=' + Date.now();
 </script>
 </body></html>
