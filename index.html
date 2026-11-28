@@ -319,11 +319,14 @@
     border-radius:var(--radius);
     box-shadow:var(--shadow);
     padding:0 16px;
-    max-height:0;opacity:0;overflow:hidden;
+    max-height:0;opacity:0;overflow:hidden;visibility:hidden;
     margin-bottom:0;
-    transition:max-height .42s cubic-bezier(.3,.8,.3,1), opacity .26s ease, padding .3s ease, margin .3s ease;
+    transition:max-height .42s cubic-bezier(.3,.8,.3,1), opacity .26s ease, padding .3s ease, margin .3s ease, visibility 0s linear .42s;
   }
-  .deco.open{max-height:780px;opacity:1;padding:16px;margin-bottom:12px;}
+  .deco.open{
+    max-height:780px;opacity:1;padding:16px;margin-bottom:12px;visibility:visible;
+    transition:max-height .42s cubic-bezier(.3,.8,.3,1), opacity .26s ease, padding .3s ease, margin .3s ease, visibility 0s;
+  }
   .deco-head{display:flex;align-items:center;gap:7px;margin-bottom:13px;}
   .deco-head b{font-size:14px;font-weight:800;color:var(--wood);letter-spacing:-.4px;}
   .deco-head span{font-size:10.5px;color:var(--muted);font-weight:600;}
