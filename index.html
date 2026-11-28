@@ -507,6 +507,226 @@
     .chip.deco-chip .eq{animation:none;}
   }
 
+  /* ================= 🏢 주희 사옥 (3층 겨울 사옥) ================= */
+  .themes{grid-template-columns:1fr 1fr;}
+  .theme-opt.wide{grid-column:1 / -1;padding:7px 9px;}
+  .theme-opt.wide .thumb{width:38px;height:38px;flex:0 0 38px;}
+  .theme-opt .nm .sm{display:block;font-size:8.6px;font-weight:700;color:var(--muted);letter-spacing:-.25px;margin-top:1px;}
+  .theme-opt .newtag{
+    margin-left:auto;flex:0 0 auto;font-size:8px;font-weight:900;letter-spacing:.3px;
+    color:#7A4F12;background:linear-gradient(180deg,#FFE9AA,#FFD062);border-radius:999px;padding:2px 6px;
+    box-shadow:0 1px 3px rgba(201,138,46,.3);
+  }
+  .theme-opt[aria-pressed="true"] .newtag{background:linear-gradient(180deg,#FFF0C2,#FFDE8A);}
+  .deco.open{max-height:980px;}
+
+  /* 사옥 전용 레이어는 사옥 테마에서만 */
+  .hq-only{opacity:0;pointer-events:none;transition:opacity .55s ease;}
+  .map-wrap[data-theme="hq3f"] .hq-only{opacity:1;}
+
+  /* ① 황금 명패 */
+  .hq-plate{
+    position:absolute;left:50%;top:92.1%;transform:translate(-50%,-50%);z-index:4;
+    width:57%;padding:4px 8px 5px;border-radius:4px;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    background:linear-gradient(180deg,#5B3A22 0%,#2B1A10 56%,#3E2717 100%);
+    border:1px solid #C79A46;
+    box-shadow:0 3px 9px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,214,120,.26), inset 0 1px 0 rgba(255,234,180,.2);
+    transition:opacity .55s ease, box-shadow .6s ease;
+  }
+  .hq-plate b{
+    font-family:Georgia,"Times New Roman",serif;font-size:9.5px;font-weight:700;
+    letter-spacing:1.3px;color:#FFDFA0;white-space:nowrap;line-height:1.2;
+    text-shadow:0 0 7px rgba(255,190,80,.55), 0 1px 0 rgba(0,0,0,.55);
+  }
+  .hq-plate span{font-size:5.2px;font-weight:800;letter-spacing:2px;color:#E3C084;opacity:.85;line-height:1.2;}
+  .hq-plate i{position:absolute;top:50%;width:3px;height:3px;border-radius:50%;background:#FFE9B0;
+    box-shadow:0 0 6px 2px rgba(255,196,90,.55);transform:translateY(-50%);}
+  .hq-plate i.l{left:5px;}
+  .hq-plate i.r{right:5px;}
+  .map-wrap.is-night .hq-plate{
+    border-color:#E8BB63;
+    box-shadow:0 0 16px 3px rgba(255,186,80,.32), 0 3px 9px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,214,120,.3);
+  }
+
+  /* ② essential; 재즈 스크린 */
+  .hq-screen{
+    position:absolute;left:40.4%;top:59.9%;width:17%;height:9.7%;z-index:3;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    border-radius:3px;
+    background:linear-gradient(180deg,rgba(18,10,24,.5) 0%,rgba(28,14,22,.62) 100%);
+    box-shadow:inset 0 0 13px rgba(255,170,90,.22);
+  }
+  .hq-screen .brand{
+    font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:8.4px;font-weight:700;
+    letter-spacing:.2px;line-height:1;color:#FFF6E4;text-shadow:0 0 6px rgba(255,200,120,.7);
+  }
+  .hq-screen .sub2{font-size:5px;font-weight:800;letter-spacing:1.2px;line-height:1;color:#FFDCA8;opacity:.92;}
+  .hq-screen .eqs{display:flex;align-items:flex-end;gap:1.5px;height:7px;margin-top:1px;}
+  .hq-screen .eqs i{display:block;width:1.6px;height:2px;border-radius:1px;opacity:.5;
+    background:linear-gradient(180deg,#FFE7B8,#F2A85C);}
+  .map-wrap.bgm-on .hq-screen .eqs i{opacity:.95;animation:eqBar 1.05s ease-in-out infinite;}
+  .map-wrap.bgm-on .hq-screen .eqs i:nth-child(2){animation-delay:.18s;}
+  .map-wrap.bgm-on .hq-screen .eqs i:nth-child(3){animation-delay:.36s;}
+  .map-wrap.bgm-on .hq-screen .eqs i:nth-child(4){animation-delay:.54s;}
+  .map-wrap.bgm-on .hq-screen .eqs i:nth-child(5){animation-delay:.72s;}
+  @keyframes eqBar{0%,100%{height:2px;}50%{height:7px;}}
+
+  /* ③ 사옥 하루 — 순찰 야간 톤 / 퇴근 표시 / 경비아저씨 */
+  .hq-patrol-veil{
+    position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s ease;
+    background:linear-gradient(180deg,rgba(10,16,44,.52) 0%,rgba(8,12,36,.6) 56%,rgba(4,8,26,.7) 100%);
+    mix-blend-mode:multiply;
+  }
+  .hq-patrol-veil:after{
+    content:"";position:absolute;left:33%;bottom:12%;width:34%;height:20%;
+    background:radial-gradient(ellipse at 50% 50%, rgba(255,206,120,.38) 0%, rgba(255,190,90,0) 72%);
+  }
+  .map-wrap[data-theme="hq3f"].hq-patrol .hq-patrol-veil{opacity:1;}
+  .map-wrap[data-theme="hq3f"].hq-patrol .night-warm{opacity:.38;}
+  .hq-offwork{
+    position:absolute;left:69.8%;top:32.4%;z-index:4;pointer-events:none;
+    font-size:6.4px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;
+    color:#FFE6B8;background:rgba(20,16,40,.58);border:1px solid rgba(255,220,160,.34);
+    border-radius:999px;padding:2px 6px;
+    opacity:0;transition:opacity .6s ease;
+  }
+  .map-wrap[data-theme="hq3f"].hq-patrol .hq-offwork{opacity:1;}
+  .hq-guard{
+    position:absolute;left:16%;top:85.6%;z-index:6;pointer-events:none;
+    font-size:15px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));
+    opacity:0;transition:opacity .6s ease;
+  }
+  .map-wrap[data-theme="hq3f"].hq-patrol .hq-guard{opacity:1;animation:patrolWalk 26s ease-in-out infinite;}
+  .hq-guard .torch{display:inline-block;font-size:11px;transform:scaleX(-1);margin-left:-2px;}
+  .hq-guard .beam{position:absolute;left:100%;top:52%;transform:translateY(-50%);transform-origin:0 50%;
+    animation:beamFlip 26s steps(1,end) infinite;}
+  .hq-guard .beam i{display:block;width:38px;height:22px;
+    background:radial-gradient(ellipse at 0% 50%, rgba(255,236,168,.6) 0%, rgba(255,222,140,.2) 42%, rgba(255,210,130,0) 78%);
+    clip-path:polygon(0 50%,100% 0,100% 100%);animation:beamSweep 5.4s ease-in-out infinite;}
+  @keyframes patrolWalk{0%{left:15%;}47%{left:61%;}50%{left:61%;}53%{left:61%;}100%{left:15%;}}
+  @keyframes beamFlip{0%{transform:translateY(-50%) scaleX(1);}50%{transform:translateY(-50%) scaleX(-1);}}
+  @keyframes beamSweep{0%,100%{transform:rotate(-7deg);}50%{transform:rotate(7deg);}}
+
+  /* ④ 엘리베이터 층 표시기 · 깜짝 손님 */
+  .hq-elev{
+    position:absolute;left:79.7%;top:22.4%;transform:translate(-50%,-50%);z-index:6;
+    display:flex;flex-direction:column;gap:1px;padding:2.5px 3px;border-radius:4px;
+    background:rgba(14,10,8,.6);border:1px solid rgba(255,203,128,.48);
+    box-shadow:0 0 9px rgba(255,178,84,.26), inset 0 0 5px rgba(255,190,100,.16);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .hq-elev i{font-style:normal;font-size:6px;font-weight:800;letter-spacing:-.1px;line-height:1.55;
+    color:#F2D8A6;opacity:.4;padding:0 2px;border-radius:2px;text-align:center;transition:all .3s;}
+  .hq-elev i.on{opacity:1;color:#2A1607;background:linear-gradient(180deg,#FFE9AE,#F0B14E);
+    box-shadow:0 0 6px rgba(255,196,90,.75);}
+  .hq-liftcar{
+    position:absolute;left:84.5%;top:75%;width:9px;height:12px;margin:-6px 0 0 -4.5px;z-index:5;
+    border-radius:3px;background:linear-gradient(180deg,#FFF0C4,#F3B45E);
+    box-shadow:0 0 10px 2px rgba(255,190,90,.6);
+    transition:top 1.5s cubic-bezier(.4,.05,.2,1);
+  }
+  .hq-lift{position:absolute;left:76.4%;top:58%;width:12.8%;height:22%;z-index:5;
+    appearance:none;border:0;background:transparent;border-radius:9px;cursor:pointer;
+    opacity:0;pointer-events:none;transition:background .2s;}
+  .map-wrap[data-theme="hq3f"] .hq-lift{pointer-events:auto;}
+  .hq-lift:active{background:rgba(255,230,170,.14);}
+  .hq-say{
+    position:absolute;left:50%;bottom:100%;transform:translate(-50%,-2px);white-space:nowrap;z-index:2;
+    font-size:7.6px;font-weight:800;letter-spacing:-.2px;color:#5A3A1E;
+    background:rgba(255,250,240,.97);border:1px solid #EBD9BC;border-radius:999px;padding:3px 7px;
+    box-shadow:0 3px 8px rgba(0,0,0,.25);
+  }
+  .hq-say:after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+    border:4px solid transparent;border-top-color:rgba(255,250,240,.97);}
+  .hq-guest{
+    position:absolute;left:84.5%;top:76.2%;z-index:7;text-align:center;transform-origin:50% 100%;
+    opacity:0;transform:translate(-50%,-100%) scale(.3);pointer-events:none;
+    transition:opacity .3s ease, transform .5s cubic-bezier(.2,1.5,.4,1);
+  }
+  .map-wrap[data-theme="hq3f"] .hq-guest.show{opacity:1;transform:translate(-50%,-100%) scale(1);}
+  .hq-guest .who{display:block;font-size:19px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));}
+  .hq-guest .nm{display:block;font-size:6px;font-weight:800;color:#FFE4B0;letter-spacing:.2px;margin-top:1px;
+    text-shadow:0 1px 2px rgba(0,0,0,.65);}
+
+  /* ⑤ 소품 — 커피 김 · 우체통 · 생일 케이크 */
+  .steam{position:absolute;width:6px;height:0;z-index:4;}
+  .steam i{position:absolute;left:0;bottom:0;width:4px;height:4px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 72%);
+    animation:steamUp 4.2s ease-in-out infinite;}
+  @keyframes steamUp{
+    0%{opacity:0;transform:translate(0,0) scale(.5);}
+    18%{opacity:.6;}
+    55%{opacity:.32;transform:translate(-2px,-6px) scale(1);}
+    100%{opacity:0;transform:translate(2px,-13px) scale(1.55);}
+  }
+  .hq-mail{
+    position:absolute;left:24.4%;top:83.4%;transform:translate(-50%,-50%);z-index:6;
+    appearance:none;border:0;background:none;padding:2px;cursor:pointer;
+    font-size:15px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
+    opacity:0;pointer-events:none;transition:opacity .5s ease, transform .14s;
+  }
+  .map-wrap[data-theme="hq3f"] .hq-mail{opacity:1;pointer-events:auto;}
+  .hq-mail:active{transform:translate(-50%,-50%) scale(.9);}
+  .hq-mail .n{position:absolute;right:0;top:0;width:6px;height:6px;border-radius:50%;
+    background:#FF5D5D;box-shadow:0 0 5px rgba(255,90,90,.9);animation:pulse 2.2s infinite;}
+  .hq-pop{
+    position:absolute;left:27%;top:73%;transform:translate(-50%,6px) scale(.92);z-index:9;
+    width:57%;padding:7px 9px;border-radius:9px;text-align:left;
+    background:rgba(255,251,242,.98);border:1px solid #EBD9BC;box-shadow:0 8px 18px rgba(60,40,20,.28);
+    opacity:0;pointer-events:none;
+    transition:opacity .25s ease, transform .3s cubic-bezier(.2,1.3,.4,1);
+  }
+  .hq-pop.show{opacity:1;transform:translate(-50%,0) scale(1);}
+  .hq-pop b{display:block;font-size:8.6px;font-weight:900;color:#8A5A12;letter-spacing:-.2px;margin-bottom:2px;}
+  .hq-pop p{margin:0;font-size:8.2px;line-height:1.45;color:#6B5240;font-weight:600;}
+  .hq-banner{
+    position:absolute;left:50%;top:3.4%;transform:translate(-50%,-14px);z-index:8;
+    display:flex;align-items:center;gap:4px;white-space:nowrap;pointer-events:none;
+    font-size:8.4px;font-weight:800;letter-spacing:-.2px;color:#3E2A14;
+    background:linear-gradient(180deg,#FFF6DF,#FFE4A8);border:1px solid #E7C173;
+    border-radius:999px;padding:4px 9px;box-shadow:0 5px 14px rgba(90,60,20,.3);
+    opacity:0;transition:opacity .35s ease, transform .45s cubic-bezier(.2,1.3,.4,1);
+  }
+  .hq-banner.show{opacity:1;transform:translate(-50%,0);}
+  .hq-cake{
+    position:absolute;left:47.4%;top:71.8%;z-index:6;font-size:13px;line-height:1;
+    opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.2);
+    transition:opacity .5s ease, transform .6s cubic-bezier(.2,1.5,.4,1);
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  }
+  .map-wrap[data-theme="hq3f"].bday .hq-cake{opacity:1;transform:translate(-50%,-50%) scale(1);}
+
+  /* ⑥ 3층 사장실 배지 */
+  .badge-ceo{
+    background:linear-gradient(180deg,#FFF4CB,#FFD979)!important;color:#6B4406!important;
+    border-color:#EFC258!important;
+    box-shadow:0 3px 10px rgba(201,138,46,.4), inset 0 0 0 1px rgba(255,255,255,.65)!important;
+  }
+  .badge-ceo[aria-pressed="true"]{
+    background:linear-gradient(180deg,#8A5A12,#6B4406)!important;color:#FFE9A8!important;
+    border-color:#6B4406!important;
+  }
+  .map-wrap:not([data-theme="hq3f"]) .badge-ceo{display:none!important;}
+
+  /* ⑦ 살짝 입체 틸트 */
+  .map-card{perspective:900px;}
+  #mapWrap{transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.7,.3,1);will-change:transform;}
+  #mapWrap.tilting{transition:transform .09s linear;}
+
+  .map-wrap.no-motion .steam i,
+  .map-wrap.no-motion .hq-screen .eqs i,
+  .map-wrap.no-motion .hq-guard,
+  .map-wrap.no-motion .hq-guard .beam,
+  .map-wrap.no-motion .hq-guard .beam i,
+  .map-wrap.no-motion .hq-mail .n{animation:none!important;}
+  .map-wrap.no-motion .steam i{opacity:.22;}
+
+  @media (prefers-reduced-motion: reduce){
+    .hq-guard,.hq-guard .beam,.hq-guard .beam i,.steam i,.hq-screen .eqs i{animation:none!important;}
+    #mapWrap{transform:none!important;}
+  }
+
   /* ---------- detail sheet ---------- */
   .detail{
     margin-top:10px;
@@ -770,6 +990,7 @@
           <button class="opt theme-opt" type="button" data-theme="xmas" aria-pressed="false"><span class="thumb" data-thumb="xmas"></span><span class="nm">🎄 크리스마스</span></button>
           <button class="opt theme-opt" type="button" data-theme="cafe" aria-pressed="false"><span class="thumb" data-thumb="cafe"></span><span class="nm">☕ 모던 카페</span></button>
           <button class="opt theme-opt" type="button" data-theme="sakura" aria-pressed="false"><span class="thumb" data-thumb="sakura"></span><span class="nm">🌸 벚꽃 창가</span></button>
+          <button class="opt theme-opt wide" type="button" data-theme="hq3f" aria-pressed="false"><span class="thumb" data-thumb="hq3f"></span><span class="nm">🏢 주희 사옥<span class="sm">3층 겨울 사옥 · 주희 사장실 &amp; essential; 재즈</span></span><span class="newtag">NEW</span></button>
         </div>
       </div>
 
@@ -799,6 +1020,16 @@
           <button class="opt" type="button" data-bgm="jazz" aria-pressed="false">☕ 카페 재즈</button>
         </div>
         <p class="deco-hint" id="bgmHint">아이폰은 무음 모드를 꺼 두셔야 소리가 나요 — 버튼을 누르면 바로 재생돼요.</p>
+      </div>
+
+      <div class="deco-group">
+        <div class="deco-label">⑤ 사옥 하루 <span style="font-weight:600;color:var(--muted)">— 🏢 주희 사옥에서 보여요</span></div>
+        <div class="seg" id="hqSeg" role="group" aria-label="사옥 하루 미리보기">
+          <button class="opt" type="button" data-hq="auto" aria-pressed="true">🕒 자동</button>
+          <button class="opt" type="button" data-hq="work" aria-pressed="false">🛗 출근</button>
+          <button class="opt" type="button" data-hq="patrol" aria-pressed="false">🔦 순찰</button>
+        </div>
+        <p class="deco-hint">자동은 서울 시간으로 06:30 출근 · 20:00~05:59 순찰이에요. 엘리베이터를 콕 누르면 손님이 와요.</p>
       </div>
     </section>
 
@@ -852,6 +1083,45 @@
 
         <button class="wx-pill" id="wxPill" type="button" aria-label="서울 실시간 날씨 새로고침">🌐 서울 날씨 확인 중</button>
 
+        <!-- ===== 🏢 주희 사옥 전용 레이어 ===== -->
+        <div class="hq-patrol-veil" aria-hidden="true"></div>
+
+        <div class="hq-screen hq-only" aria-hidden="true">
+          <span class="brand">essential;</span>
+          <span class="sub2">WINTER JAZZ</span>
+          <span class="eqs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="hq-plate hq-only" aria-hidden="true">
+          <i class="l"></i><i class="r"></i>
+          <b>🏢 주희 사옥</b><span>JOOHEE HQ</span>
+        </div>
+
+        <div class="steam hq-only" style="left:29.6%;top:62.9%" aria-hidden="true"><i style="animation-delay:0s"></i><i style="animation-delay:1.4s"></i><i style="animation-delay:2.8s"></i></div>
+        <div class="steam hq-only" style="left:44.3%;top:41.6%" aria-hidden="true"><i style="animation-delay:.6s"></i><i style="animation-delay:2.2s"></i></div>
+
+        <div class="hq-offwork" aria-hidden>🌙 모두 퇴근</div>
+        <div class="hq-guard" aria-hidden><span class="beam"><i></i></span><span class="g">👮‍♂️</span><span class="torch">🔦</span></div>
+
+        <div class="hq-elev hq-only" id="hqElev" aria-hidden="true">
+          <i data-fl="3F">3F🔒</i><i data-fl="2F">2F</i><i data-fl="1F" class="on">1F</i>
+        </div>
+        <div class="hq-liftcar hq-only" id="hqLiftCar" aria-hidden="true"></div>
+        <button class="hq-lift" id="hqLift" type="button" aria-label="엘리베이터 — 깜짝 손님 부르기"></button>
+        <div class="hq-guest" id="hqGuest" aria-hidden="true">
+          <span class="hq-say">주희님, 놀러 왔어요!</span>
+          <span class="who" id="hqGuestE">🎅</span>
+          <span class="nm" id="hqGuestN">산타</span>
+        </div>
+
+        <button class="hq-mail" id="hqMail" type="button" aria-label="미니 우체통 — 오늘 브리핑 보기">📮<span class="n"></span></button>
+        <div class="hq-pop" id="hqPop" role="status" aria-live="polite"><b>📮 우체통</b><p id="hqPopText"></p></div>
+
+        <div class="hq-cake" aria-hidden="true"><span class="hq-say">🎂 생일 축하해요, 주희님!</span>🎂</div>
+
+        <div class="hq-banner" id="hqBanner" aria-live="polite"></div>
+
+        <button class="badge badge-ceo" data-key="ceo" aria-pressed="false" style="left:44.5%;top:10.5%">👑 주희 사장실</button>
         <button class="badge" data-key="hq" aria-pressed="true" style="left:54%;top:12.5%">🎯 지휘실</button>
         <button class="badge" data-key="board" aria-pressed="false" style="left:16%;top:23%">🏛️ 대회의실</button>
         <button class="badge" data-key="career" aria-pressed="false" style="left:16%;top:43%">💼 커리어/구직</button>
@@ -1324,10 +1594,13 @@
 
   var state = {
     theme: 'wood',
+    part: 'hq',
     timeMode: 'auto',   /* auto | day | night */
     wxMode: 'auto',     /* auto | clear | rain | snow */
     weather: null,
     night: false,
+    hqMode: 'auto',     /* auto | work | patrol */
+    hqPhase: null,      /* open | work | patrol */
     lastFetch: 0
   };
 
@@ -1362,6 +1635,8 @@
     motion.classList.toggle('off', !motionOn);
     motion.innerHTML = (motionOn ? '✨ 움직임 ON' : '✨ 움직임 OFF') + '<span class="pulse"></span>';
     mapWrap.classList.toggle('float', motionOn);
+    mapWrap.classList.toggle('no-motion', !motionOn);
+    if(!motionOn) setTilt(0, 0, false);
     toast(motionOn ? '배지가 다시 둥실둥실 움직여요' : '움직임을 잠시 멈췄어요');
   });
 
@@ -1432,6 +1707,12 @@
       img:'./assets/map-sakura.jpg',
       alt:'벚꽃이 보이는 큰 창가의 파스텔 오피스: 시바견 뚜뚜의 지휘실, 5마리 동물 친구들의 책상, 크림 소파 라운지',
       badges:{hq:[50.5,17.5],board:[12,21],career:[17,44],clean:[48,41],travel:[17,37],billing:[78,42],brief:[87,22],lounge:[48,63]}
+    },
+    hq3f: {
+      emoji:'🏢', name:'주희 사옥',
+      img:'./assets/map-hq3f.jpg',
+      alt:'눈 내리는 유럽 거리의 3층 겨울 사옥: 3층 주희 사장실에 옆모습으로 앉은 주희님, 2층 시바견 뚜뚜의 지휘실과 동물 친구들의 책상, 1층 essential; 재즈 스크린과 라운지, 오른쪽 유리 엘리베이터',
+      badges:{ceo:[44.5,10.5],hq:[29.5,31.4],board:[44.5,31.4],brief:[60,31.4],career:[22,54.7],clean:[39.5,54.7],billing:[58,54.7],travel:[24,75.3],lounge:[40,75.3]}
     }
   };
   var THEME_STORE = 'joohee-office-theme-v2';
@@ -1466,7 +1747,16 @@
       o.setAttribute('aria-pressed', o.dataset.theme === key ? 'true' : 'false');
     });
     store(THEME_STORE, key);
-    if(announce) toast(t.emoji + ' ' + t.name + '로 바꿨어요');
+    if(state.part === 'ceo' && key !== 'hq3f') renderPart('hq');
+    if(key === 'hq3f'){
+      applyHq(false);
+    } else {
+      if(hqGuest) hqGuest.classList.remove('show');
+      if(hqPop) hqPop.classList.remove('show');
+      hideBanner();
+    }
+    setTilt(0, 0, false);
+    if(announce) toast(t.emoji + ' ' + t.name + '로 바꿨어요' + (key === 'hq3f' ? ' — 3층 주희 사장실이에요 👑' : ''));
   }
 
   themeOpts.forEach(function(o){
@@ -1870,7 +2160,200 @@
     if(decoChip){
       decoChip.innerHTML = '🎨 공간 꾸미기' + (cur !== 'off' ? '<span class="eq">🎵</span>' : '');
     }
+    if(mapWrap) mapWrap.classList.toggle('bgm-on', cur !== 'off');
   }
+
+  /* ---------- 🏢 주희 사옥 — 하루 루틴 · 명패 · 엘리베이터 · 소품 ---------- */
+  var HQ_STORE = 'joohee-office-hq-v1';
+  var HQ_FLOOR_TOP = { '1F': 75, '2F': 46, '3F': 20 };
+  var hqOpts = Array.prototype.slice.call(document.querySelectorAll('#hqSeg .opt'));
+  var hqElev = $('hqElev');
+  var hqLiftCar = $('hqLiftCar');
+  var hqBanner = $('hqBanner');
+  var hqGuest = $('hqGuest');
+  var hqGuestE = $('hqGuestE');
+  var hqGuestN = $('hqGuestN');
+  var hqMail = $('hqMail');
+  var hqPop = $('hqPop');
+  var hqPopText = $('hqPopText');
+  var hqLift = $('hqLift');
+  var BDAY_FORCE = false;
+  try { BDAY_FORCE = /(?:^|[?&])bday=1(?:&|$)/.test(window.location.search); } catch(e){}
+
+  function seoulClock(){
+    try{
+      var p = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(new Date());
+      var o = {};
+      p.forEach(function(x){ if(x.type === 'hour' || x.type === 'minute') o[x.type] = x.value; });
+      return { h: parseInt(o.hour, 10) % 24, m: parseInt(o.minute, 10) || 0 };
+    }catch(e){
+      var d = new Date();
+      return { h: d.getHours(), m: d.getMinutes() };
+    }
+  }
+  function hqPhaseNow(){
+    var t = seoulClock();
+    if(t.h >= 20 || t.h < 6) return 'patrol';
+    if(t.h === 6 && t.m < 30) return 'open';
+    return 'work';
+  }
+  function isBirthday(){
+    if(BDAY_FORCE) return true;
+    try{
+      var p = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Seoul', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+      var o = {};
+      p.forEach(function(x){ o[x.type] = x.value; });
+      return o.month === '05' && o.day === '12';
+    }catch(e){
+      var d = new Date();
+      return d.getMonth() === 4 && d.getDate() === 12;
+    }
+  }
+  function paintHqOpts(){
+    hqOpts.forEach(function(o){
+      o.setAttribute('aria-pressed', o.dataset.hq === state.hqMode ? 'true' : 'false');
+    });
+  }
+  function paintElev(floor){
+    if(!hqElev) return;
+    Array.prototype.forEach.call(hqElev.children, function(el){
+      el.classList.toggle('on', el.dataset.fl === floor);
+    });
+  }
+  var liftTimer = null;
+  function liftTo(floor, animate){
+    if(!hqLiftCar) return;
+    clearTimeout(liftTimer);
+    hqLiftCar.style.transition = animate ? 'top 1.5s cubic-bezier(.4,.05,.2,1)' : 'none';
+    hqLiftCar.style.top = (HQ_FLOOR_TOP[floor] || HQ_FLOOR_TOP['1F']) + '%';
+    if(animate){
+      liftTimer = setTimeout(function(){ paintElev(floor); }, 1450);
+    } else {
+      paintElev(floor);
+    }
+  }
+  var bannerTimer = null;
+  function showBanner(txt){
+    if(!hqBanner) return;
+    hqBanner.textContent = txt;
+    hqBanner.classList.add('show');
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function(){ hqBanner.classList.remove('show'); }, 3600);
+  }
+  function hideBanner(){
+    if(hqBanner) hqBanner.classList.remove('show');
+  }
+  function applyHq(allowBanner){
+    var phase = state.hqMode === 'auto' ? hqPhaseNow() : state.hqMode;
+    var prev = state.hqPhase;
+    state.hqPhase = phase;
+    mapWrap.classList.remove('hq-open', 'hq-work', 'hq-patrol');
+    mapWrap.classList.add('hq-' + phase);
+    liftTo(phase === 'work' ? '2F' : '1F', !!prev && prev !== phase && phase === 'work');
+    paintHqOpts();
+    if(phase === 'work'){
+      if(allowBanner && prev !== 'work') showBanner('🛗 비서들 2층 출근 중!');
+    } else {
+      hideBanner();
+    }
+    mapWrap.classList.toggle('bday', isBirthday());
+    return phase;
+  }
+  hqOpts.forEach(function(o){
+    o.addEventListener('click', function(){
+      if(state.hqMode === o.dataset.hq) return;
+      state.hqMode = o.dataset.hq;
+      store(HQ_STORE, state.hqMode);
+      applyHq(true);
+      if(state.theme !== 'hq3f'){
+        toast('🏢 주희 사옥을 고르면 사옥 하루가 보여요');
+        return;
+      }
+      if(state.hqPhase === 'work') toast('🛗 비서들 2층 출근 중!');
+      else if(state.hqPhase === 'patrol') toast('🔦 경비아저씨가 순찰을 돌아요');
+      else toast('🕒 서울 시간에 맞춰 움직여요 (06:00 오픈)');
+    });
+  });
+
+  /* 깜짝 손님 */
+  var GUESTS = [
+    { e:'🎅', n:'산타' },
+    { e:'⛄', n:'눈사람 친구' },
+    { e:'🐶', n:'친구 피클' }
+  ];
+  var guestTimer = null;
+  function showGuest(){
+    if(!hqGuest || state.theme !== 'hq3f') return;
+    var g = GUESTS[Math.floor(Math.random() * GUESTS.length)];
+    if(hqGuestE) hqGuestE.textContent = g.e;
+    if(hqGuestN) hqGuestN.textContent = g.n;
+    hqGuest.classList.add('show');
+    clearTimeout(guestTimer);
+    guestTimer = setTimeout(function(){ hqGuest.classList.remove('show'); }, 5400);
+  }
+  if(hqLift){
+    hqLift.addEventListener('click', function(){ showGuest(); });
+  }
+  setInterval(function(){
+    if(document.hidden || state.theme !== 'hq3f') return;
+    if(hqGuest && hqGuest.classList.contains('show')) return;
+    if(Math.random() < 0.3) showGuest();
+  }, 21000);
+
+  /* 미니 우체통 */
+  function briefLine(){
+    var t = '아침 브리핑은 매일 06:56에 도착해요';
+    if(state.weather){
+      t += ' · 지금 서울 ' + Math.round(state.weather.temp) + '°C ' + KIND_KO[state.weather.kind];
+    }
+    return t;
+  }
+  var popTimer = null;
+  if(hqMail){
+    hqMail.addEventListener('click', function(){
+      if(!hqPop) return;
+      if(hqPopText) hqPopText.textContent = briefLine();
+      hqPop.classList.add('show');
+      clearTimeout(popTimer);
+      popTimer = setTimeout(function(){ hqPop.classList.remove('show'); }, 5600);
+      var n = hqMail.querySelector('.n');
+      if(n) n.style.display = 'none';
+    });
+  }
+
+  /* 살짝 입체 틸트 */
+  var tiltState = { x:0, y:0, raf:0, resetTimer:null };
+  function setTilt(rx, ry, live){
+    if(!mapWrap) return;
+    if(!motionOn || reduced || state.theme !== 'hq3f'){
+      mapWrap.style.transform = '';
+      mapWrap.classList.remove('tilting');
+      return;
+    }
+    mapWrap.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    mapWrap.classList.toggle('tilting', !!live);
+  }
+  function onTiltMove(e){
+    if(!motionOn || reduced || state.theme !== 'hq3f') return;
+    var r = mapWrap.getBoundingClientRect();
+    if(!r.width || !r.height) return;
+    var dx = (e.clientX - r.left) / r.width - 0.5;
+    var dy = (e.clientY - r.top) / r.height - 0.5;
+    tiltState.x = Math.max(-1, Math.min(1, dx));
+    tiltState.y = Math.max(-1, Math.min(1, dy));
+    if(tiltState.raf) return;
+    tiltState.raf = requestAnimationFrame(function(){
+      tiltState.raf = 0;
+      setTilt(-tiltState.y * 2.6, tiltState.x * 3.0, true);
+    });
+  }
+  mapWrap.addEventListener('pointermove', onTiltMove);
+  mapWrap.addEventListener('pointerleave', function(){ setTilt(0, 0, false); });
+  mapWrap.addEventListener('pointercancel', function(){ setTilt(0, 0, false); });
+  mapWrap.addEventListener('pointerup', function(){
+    clearTimeout(tiltState.resetTimer);
+    tiltState.resetTimer = setTimeout(function(){ setTilt(0, 0, false); }, 650);
+  });
   bgmOpts.forEach(function(o){
     o.addEventListener('click', function(){
       var m = o.dataset.bgm;
@@ -1925,6 +2408,11 @@
       report:'아침 06:56에 메일·드라이브 전수 스캔과 서울 날씨·미세먼지를 한 통으로 정리해 드리고, 6시간마다 긴급 메일·보안 알림을 확인해요.',
       todo:['캘린더가 연결되면 일정까지 브리핑에 포함','사람이 보낸 메일이 오면 가장 먼저 표시']
     },
+    ceo: {
+      ico:'👑', title:'주희 사장실', sub:'3층 · 주희님 전용 VIP', state:'VIP', stateClass:'',
+      report:'3층 주희 사장님 전용 펜트하우스 · 아무도 못 들어가는 VIP 공간! 👑',
+      todo:['엘리베이터 3층은 🔒 VIP 잠금 — 주희님만 올라가요','책상엔 늘 따뜻한 커피와 오늘의 브리핑이 준비되어 있어요']
+    },
     lounge: {
       ico:'☕', title:'라운지', sub:'쉬는 시간 · 아이디어', state:'대기', stateClass:'idle',
       report:'푹신한 소파에서 쉬는 자리예요. 여행 계획, 이직 이야기, 그냥 하고 싶은 말 — 아무 때나 불러 주세요.',
@@ -1943,6 +2431,7 @@
   function renderPart(key){
     var p = PARTS[key];
     if(!p) return;
+    state.part = key;
     dIco.textContent = p.ico;
     dTitle.textContent = p.title;
     dSub.textContent = p.sub;
@@ -2013,7 +2502,10 @@
   paintWxOpts();
 
   var savedTheme = store(THEME_STORE);
+  var savedHq = store(HQ_STORE);
+  if(savedHq === 'work' || savedHq === 'patrol' || savedHq === 'auto') state.hqMode = savedHq;
   applyTheme(THEMES[savedTheme] ? savedTheme : 'wood', false);
+  applyHq(false);
 
   try{
     var cached = JSON.parse(store(WX_CACHE) || 'null');
@@ -2034,6 +2526,7 @@
   window.addEventListener('resize', setDist);
 
   setInterval(function(){ if(!document.hidden) applyScene(); }, 60000);
+  setInterval(function(){ if(!document.hidden) applyHq(true); }, 30000);
   setInterval(function(){ if(!document.hidden) fetchWeather(false); }, 600000);
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){
@@ -2049,7 +2542,11 @@
     state: state,
     theme: function(){ return state.theme; },
     bgm: function(){ return bgm.mode(); },
-    audio: function(){ return bgm.info(); }
+    audio: function(){ return bgm.info(); },
+    hq: function(){ return { mode: state.hqMode, phase: state.hqPhase, floor: hqElev ? (hqElev.querySelector('i.on') || {}).textContent : null }; },
+    guest: function(){ showGuest(); },
+    bday: function(v){ BDAY_FORCE = !!v; mapWrap.classList.toggle('bday', isBirthday()); return BDAY_FORCE; },
+    tilt: function(x, y){ setTilt(x || 0, y || 0, false); }
   };
 })();
 
