@@ -836,6 +836,9 @@
     box-shadow:0 1px 4px rgba(255,196,90,.5);}
   .hq-floors .fl:active{transform:scale(.94);}
   .map-wrap.floor-focus .wx-pill{opacity:0;pointer-events:none;}
+  /* 층 확대 시 배지는 화면상 크기를 비슷하게 유지 */
+  .map-wrap.floor-focus .badge{transform:translate(-50%,-50%) scale(.78);}
+  .map-wrap.floor-focus .badge:active{transform:translate(-50%,-50%) scale(.7);}
 
   /* 층별 확대 뷰포트 */
   .hq-stage{position:relative;width:100%;transform-origin:0 0;
