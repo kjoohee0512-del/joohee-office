@@ -422,7 +422,8 @@
 
   .flake{
     position:absolute;top:-8%;border-radius:50%;background:#fff;
-    box-shadow:0 0 6px rgba(255,255,255,.85);
+    box-shadow:0 0 6px rgba(255,255,255,.9);
+    filter:drop-shadow(0 0 2px rgba(120,148,180,.45));
     animation:snowfall linear infinite;
   }
   @keyframes snowfall{
@@ -430,8 +431,9 @@
     100%{transform:translate3d(var(--drift,14px),var(--dist,520px),0);}
   }
   .drop{
-    position:absolute;top:-14%;width:1.5px;height:13px;border-radius:2px;
-    background:linear-gradient(180deg,rgba(214,234,255,0),rgba(214,234,255,.9));
+    position:absolute;top:-14%;width:1.8px;height:13px;border-radius:2px;
+    background:linear-gradient(180deg,rgba(226,242,255,0) 0%,rgba(226,242,255,.95) 60%,rgba(196,222,246,.9) 100%);
+    box-shadow:0 0 2px rgba(96,132,168,.5),0 0 7px rgba(220,238,255,.35);
     animation:rainfall linear infinite;
   }
   @keyframes rainfall{
@@ -1685,12 +1687,12 @@
       el.style.setProperty('--drift', Math.round(Math.random() * 44 - 22) + 'px');
       snow.appendChild(el);
     }
-    for(i = 0; i < 22; i++){
+    for(i = 0; i < 30; i++){
       el = document.createElement('i');
       el.className = 'drop';
       el.style.left = (Math.random() * 108 - 4).toFixed(2) + '%';
       el.style.height = (10 + Math.random() * 8).toFixed(1) + 'px';
-      el.style.opacity = (0.5 + Math.random() * 0.45).toFixed(2);
+      el.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
       el.style.animationDuration = (0.7 + Math.random() * 0.5).toFixed(2) + 's';
       el.style.animationDelay = (-Math.random() * 2).toFixed(2) + 's';
       rain.appendChild(el);
