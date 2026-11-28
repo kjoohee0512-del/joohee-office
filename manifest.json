@@ -1,0 +1,25 @@
+{
+  "name": "주희 비서실",
+  "short_name": "주희 비서실",
+  "description": "주희님 전용 비서실 대시보드",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F1EA",
+  "theme_color": "#F6F1EA",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "joohee-office-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "joohee-office-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
