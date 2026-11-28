@@ -13,6 +13,6 @@
   var f = document.getElementById('f');
   f.style.width = (q ? q[1] : 390) + 'px';
   f.style.height = '844px';
-  f.src = 'index.html?v=' + Date.now();
+  f.src = 'index.html?v=' + Date.now() + (/bday/.test(location.search) ? '&bday=1' : '');
 </script>
 </body></html>
