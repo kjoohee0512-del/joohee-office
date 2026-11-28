@@ -1411,7 +1411,7 @@
   var THEMES = {
     wood: {
       emoji:'🪵', name:'기본 우드',
-      img:'./assets/map-wood.jpg',
+      img:'',   /* filled from the <img> src at init — keeps the single-file build small */
       alt:'따뜻한 우드톤 3D 미니어처 오피스: 위쪽 지휘실에서 시바견 뚜뚜가 노트북 앞에 앉아 있고, 왼쪽 유리 회의실, 가운데 5개 파트 책상의 동물 친구들, 아래쪽 라운지 소파',
       badges:{hq:[54,12.5],board:[16,23],career:[16,43],clean:[45.5,43],travel:[24,33.5],billing:[78.5,43],brief:[82,33.5],lounge:[26,73]}
     },
@@ -1435,6 +1435,7 @@
     }
   };
   var THEME_STORE = 'joohee-office-theme-v2';
+  THEMES.wood.img = mapImg.getAttribute('src');
 
   function applyTheme(key, announce){
     if(!THEMES[key]) key = 'wood';
