@@ -2332,6 +2332,7 @@
   };
   var THEME_STORE = 'joohee-office-theme-v2';
   THEMES.wood.img = mapImg.getAttribute('src');
+  try{ mapWrap.style.setProperty('--bgimg', 'url("' + THEMES.wood.img + '")'); }catch(e){}
   THEMES.hq3f.rooms['2F'].img = THEMES.wood.img;
 
   function roParticle(word){
