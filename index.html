@@ -417,7 +417,7 @@
   .wx{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .65s ease;overflow:hidden;}
 
   /* 비·눈은 실내가 아니라 건물 바깥(외곽 배경 · 창문 너머)에만 내리게 마스킹 */
-  .wx-snow, .wx-rain{
+  .wx.wx-snow, .wx.wx-rain{
     -webkit-mask-image:
       linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%),
       linear-gradient(0deg,#000 0%,#000 52%,rgba(0,0,0,0) 100%),
@@ -436,8 +436,8 @@
     mask-repeat:no-repeat;
   }
   /* 🏢 주희 사옥: 사옥 본체 실내는 완전히 가리고, 거리·옥상 하늘·3층 아치 창문 너머에만 */
-  .map-wrap[data-theme="hq3f"] .wx-snow,
-  .map-wrap[data-theme="hq3f"] .wx-rain{
+  .map-wrap[data-theme="hq3f"] .wx.wx-snow,
+  .map-wrap[data-theme="hq3f"] .wx.wx-rain{
     -webkit-mask-image:
       linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
       linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
@@ -460,8 +460,8 @@
     mask-repeat:no-repeat;
   }
   /* 다른 테마: 중앙 실내 대신 외곽과 창가 위주 */
-  .map-wrap[data-theme="xmas"] .wx-snow,
-  .map-wrap[data-theme="xmas"] .wx-rain{
+  .map-wrap[data-theme="xmas"] .wx.wx-snow,
+  .map-wrap[data-theme="xmas"] .wx.wx-rain{
     -webkit-mask-image:
       linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
       linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
@@ -481,8 +481,8 @@
     mask-position:0 0,0 100%,0 0,100% 0,83% 12%;
     mask-repeat:no-repeat;
   }
-  .map-wrap[data-theme="sakura"] .wx-snow,
-  .map-wrap[data-theme="sakura"] .wx-rain{
+  .map-wrap[data-theme="sakura"] .wx.wx-snow,
+  .map-wrap[data-theme="sakura"] .wx.wx-rain{
     -webkit-mask-image:
       linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
       linear-gradient(0deg,#000 0%,#000 55%,rgba(0,0,0,0) 100%),
