@@ -705,7 +705,7 @@
   }
   .map-wrap[data-theme="hq3f"].hq-patrol .hq-offwork{opacity:1;}
   .hq-guard{
-    position:absolute;left:16%;top:79%;z-index:6;pointer-events:none;
+    position:absolute;left:16%;top:79%;z-index:7;pointer-events:none;
     width:21px;opacity:0;transition:opacity .6s ease;
     transform:translate(-50%,-100%);
   }
@@ -751,6 +751,52 @@
   .hq-earn b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;
     background:radial-gradient(circle, rgba(255,214,150,.34) 0%, rgba(255,200,120,0) 72%);
     animation:hqBreath 4.2s ease-in-out infinite;}
+  /* 자리별 — 노트북 화면 반짝임 + 타닥타닥 타이핑 */
+  .hq-seat{position:absolute;transform:translate(-50%,-50%);width:0;height:0;}
+  .hq-seat .scr{position:absolute;left:50%;top:50%;width:26px;height:11px;margin:-5.5px 0 0 -13px;border-radius:4px;
+    background:radial-gradient(ellipse at 50% 50%, rgba(255,242,204,.62) 0%, rgba(255,222,150,.26) 46%, rgba(255,208,120,0) 78%);
+    animation:screenPulse 2.7s ease-in-out infinite;}
+  .hq-seat .tap{position:absolute;left:50%;top:50%;display:flex;gap:1.6px;align-items:flex-end;
+    transform:translate(-50%,-50%);height:5px;}
+  .hq-seat .tap i{display:block;width:2px;height:2px;border-radius:50%;background:#FFF0C0;
+    box-shadow:0 0 4px rgba(255,222,150,.95);animation:tapDot .86s ease-in-out infinite;}
+  .hq-seat .tap i:nth-child(2){animation-delay:.14s;}
+  .hq-seat .tap i:nth-child(3){animation-delay:.28s;}
+  .hq-seat .tap i:nth-child(4){animation-delay:.42s;}
+  .hq-seat .fly{position:absolute;left:50%;top:50%;font-size:7.6px;font-style:normal;line-height:1;opacity:0;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));animation:typeFly 3.4s ease-in-out infinite;}
+  @keyframes tapDot{
+    0%,64%,100%{opacity:.32;transform:translateY(0) scale(.85);}
+    30%{opacity:1;transform:translateY(-2.4px) scale(1.25);}
+  }
+  @keyframes screenPulse{0%,100%{opacity:.42;transform:scale(.9);}46%{opacity:1;transform:scale(1.08);}}
+  @keyframes typeFly{
+    0%{opacity:0;transform:translate(-50%,-40%) scale(.6);}
+    16%{opacity:1;transform:translate(-50%,-58%) scale(1);}
+    70%{opacity:.75;transform:translate(-50%,-118%) scale(1.02);}
+    100%{opacity:0;transform:translate(-50%,-150%) scale(.9);}
+  }
+
+  /* 사옥 감성 소품 빛 — 트리 전구 · 가로등 · 스탠드 · 왕관 */
+  .hq-tw{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .7s ease;}
+  .map-wrap[data-theme="hq3f"] .hq-tw{opacity:1;}
+  .hq-tw i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFE7A8;
+    box-shadow:0 0 6px 2px rgba(255,206,120,.85);animation:twinkle 2.8s ease-in-out infinite;}
+  .hq-tw i.b{background:#FFF6D6;box-shadow:0 0 7px 2px rgba(255,232,180,.9);}
+  .hq-tw .glow{position:absolute;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,206,130,.42) 0%, rgba(255,190,100,.14) 46%, rgba(255,180,90,0) 74%);
+    animation:lampBreath 5.2s ease-in-out infinite;}
+  .hq-tw .crown{position:absolute;font-size:6px;line-height:1;animation:twinkle 3.6s ease-in-out infinite;
+    filter:drop-shadow(0 0 3px rgba(255,214,120,.9));}
+  .hq-parts{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s ease;}
+  .map-wrap[data-theme="hq3f"] .hq-parts{opacity:1;}
+  .map-wrap[data-theme="hq3f"].hq-patrol .hq-parts{opacity:0;}
+  .hq-parts i{position:absolute;font-size:5.6px;font-style:normal;line-height:1;opacity:.35;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));animation:partBlink 4.8s ease-in-out infinite;}
+  @keyframes lampBreath{0%,100%{opacity:.55;transform:scale(.94);}50%{opacity:1;transform:scale(1.1);}}
+  @keyframes partBlink{0%,100%{opacity:.28;transform:translateY(0) scale(.92);}
+    38%{opacity:.95;transform:translateY(-1.5px) scale(1.06);}
+    62%{opacity:.7;transform:translateY(0) scale(1);}}
   @keyframes hqPop{
     0%{opacity:0;transform:translate(0,1px) scale(.7);}
     18%{opacity:.95;transform:translate(-1px,-2px) scale(1);}
@@ -774,24 +820,21 @@
 
   /* 층별 보기 */
   .hq-floors{
-    position:absolute;left:50%;top:29px;transform:translateX(-50%);z-index:9;
-    display:flex;gap:3px;padding:3px;border-radius:999px;
-    background:rgba(22,18,42,.62);border:1px solid rgba(255,220,160,.28);
-    box-shadow:0 3px 10px rgba(0,0,0,.35);
-    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
-    opacity:0;pointer-events:none;transition:opacity .4s ease, top .5s ease;
+    display:none;align-items:center;justify-content:center;gap:3px;width:max-content;
+    margin:0 auto 7px;padding:3px;border-radius:999px;
+    background:rgba(30,24,46,.9);border:1px solid rgba(255,220,160,.3);
+    box-shadow:0 3px 10px rgba(0,0,0,.22);
   }
-  .map-wrap[data-theme="hq3f"] .hq-floors{opacity:1;pointer-events:auto;}
+  .hq-floors.on{display:flex;}
   .hq-floors .fl{
     appearance:none;border:0;font-family:inherit;cursor:pointer;
-    font-size:7.4px;font-weight:900;letter-spacing:-.25px;color:#FFE7BE;
-    background:transparent;border-radius:999px;padding:3px 7px;line-height:1.15;
+    font-size:8.4px;font-weight:900;letter-spacing:-.25px;color:#FFE7BE;
+    background:transparent;border-radius:999px;padding:4px 9px;line-height:1.15;
     transition:background .25s ease, color .25s ease, transform .12s ease;
   }
   .hq-floors .fl[aria-pressed="true"]{color:#3A2308;background:linear-gradient(180deg,#FFE9AE,#F0B14E);
     box-shadow:0 1px 4px rgba(255,196,90,.5);}
   .hq-floors .fl:active{transform:scale(.94);}
-  .map-wrap.floor-focus .hq-floors{top:6px;}
   .map-wrap.floor-focus .wx-pill{opacity:0;pointer-events:none;}
 
   /* 층별 확대 뷰포트 */
@@ -917,13 +960,25 @@
   .map-wrap.no-motion .hq-guard .beam,
   .map-wrap.no-motion .hq-earn i,
   .map-wrap.no-motion .hq-earn b,
+  .map-wrap.no-motion .hq-seat .scr,
+  .map-wrap.no-motion .hq-seat .tap i,
+  .map-wrap.no-motion .hq-seat .fly,
+  .map-wrap.no-motion .hq-tw i,
+  .map-wrap.no-motion .hq-tw .glow,
+  .map-wrap.no-motion .hq-tw .crown,
+  .map-wrap.no-motion .hq-parts i,
   .map-wrap.no-motion .hq-light,
   .map-wrap.no-motion .hq-mail .n{animation:none!important;}
   .map-wrap.no-motion .steam i{opacity:.22;}
   .map-wrap.no-motion .hq-earn i{opacity:0;} 
+  .map-wrap.no-motion .hq-seat .fly{opacity:0;}
+  .map-wrap.no-motion .hq-seat .scr{opacity:.55;}
+  .map-wrap.no-motion .hq-tw i{opacity:.55;}
+  .map-wrap.no-motion .hq-parts i{opacity:.55;} 
 
   @media (prefers-reduced-motion: reduce){
-    .hq-guard .g3d,.hq-guard .beam,.hq-earn i,.hq-earn b,.hq-light,.steam i,.hq-screen .eqs i{animation:none!important;}
+    .hq-guard .g3d,.hq-guard .beam,.hq-earn i,.hq-earn b,.hq-seat .scr,.hq-seat .tap i,.hq-seat .fly,
+    .hq-tw i,.hq-tw .glow,.hq-tw .crown,.hq-parts i,.hq-light,.steam i,.hq-screen .eqs i{animation:none!important;}
     .hq-stage,.map-wrap{transition-duration:.01s!important;}
     #mapWrap{transform:none!important;}
   }
@@ -1236,6 +1291,12 @@
     </section>
 
     <div class="card map-card">
+      <div class="hq-floors" id="hqFloors" role="group" aria-label="층별 보기">
+        <button class="fl" type="button" data-floor="all" aria-pressed="true">🏢 전체</button>
+        <button class="fl" type="button" data-floor="3F" aria-pressed="false">3F 👑</button>
+        <button class="fl" type="button" data-floor="2F" aria-pressed="false">2F 🐾</button>
+        <button class="fl" type="button" data-floor="1F" aria-pressed="false">1F ☕</button>
+      </div>
       <div class="map-wrap float" id="mapWrap" data-theme="wood">
         <div class="hq-stage" id="hqStage">
         <img class="map-img" id="mapImg" src="./assets/map-wood.jpg" alt="따뜻한 우드톤 3D 미니어처 오피스: 위쪽 지휘실에서 시바견 뚜뚜가 노트북 앞에 앉아 있고, 왼쪽 유리 회의실, 가운데 5개 파트 책상의 동물 친구들, 아래쪽 라운지 소파">
@@ -1298,14 +1359,50 @@
         <div class="steam hq-only" style="left:44.3%;top:41.6%" aria-hidden="true"><i style="animation-delay:.6s"></i><i style="animation-delay:2.2s"></i></div>
 
         <div class="hq-offwork" aria-hidden>🌙 모두 퇴근</div>
+        <div class="hq-tw" id="hqTw" aria-hidden="true">
+          <i style="left:5%;top:52%;animation-delay:0s"></i>
+          <i class="b" style="left:9.2%;top:55%;animation-delay:1.1s"></i>
+          <i style="left:3.6%;top:58.4%;animation-delay:.5s"></i>
+          <i class="b" style="left:11%;top:60.5%;animation-delay:1.7s"></i>
+          <i style="left:6.2%;top:63.2%;animation-delay:2.2s"></i>
+          <i class="b" style="left:10%;top:66%;animation-delay:.9s"></i>
+          <i style="left:4.6%;top:69%;animation-delay:1.5s"></i>
+          <i class="b" style="left:9.4%;top:72%;animation-delay:2.6s"></i>
+          <i style="left:6.6%;top:75%;animation-delay:.3s"></i>
+          <i class="b" style="left:11.6%;top:68.6%;animation-delay:2s"></i>
+          <i style="left:3%;top:64.5%;animation-delay:1.2s"></i>
+          <i class="b" style="left:7.4%;top:58%;animation-delay:2.9s"></i>
+          <span class="glow" style="left:2.6%;top:70%;width:26px;height:26px;margin:-13px 0 0 -13px;animation-delay:0s"></span>
+          <span class="glow" style="left:96.6%;top:74%;width:26px;height:26px;margin:-13px 0 0 -13px;animation-delay:1.6s"></span>
+          <span class="glow" style="left:36%;top:79%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;animation-delay:.8s"></span>
+          <span class="glow" style="left:62.5%;top:79%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;animation-delay:2.4s"></span>
+          <span class="glow" style="left:37.6%;top:20%;width:22px;height:18px;margin:-9px 0 0 -11px;animation-delay:.4s"></span>
+          <span class="crown" style="left:51.6%;top:19.6%;animation-delay:1.3s">✨</span>
+        </div>
+
         <div class="hq-act" id="hqAct" aria-hidden="true">
-          <div class="hq-earn" style="left:45%;top:19.5%"><b style="animation-delay:.8s"></b><i style="animation-delay:0s">✨</i><i style="animation-delay:1.6s">⌨️</i><i style="animation-delay:3.1s">📄</i></div>
-          <div class="hq-earn" style="left:37%;top:35%"><b style="animation-delay:1.4s"></b><i style="animation-delay:.4s">🐾</i><i style="animation-delay:2.2s">✨</i></div>
-          <div class="hq-earn" style="left:26.5%;top:44.5%"><b style="animation-delay:.2s"></b><i style="animation-delay:.2s">⌨️</i><i style="animation-delay:2.6s">✨</i></div>
-          <div class="hq-earn" style="left:34%;top:44.5%"><b style="animation-delay:1.9s"></b><i style="animation-delay:1.1s">✨</i><i style="animation-delay:3.4s">♪</i></div>
-          <div class="hq-earn" style="left:41%;top:44.5%"><b style="animation-delay:2.6s"></b><i style="animation-delay:1.9s">⌨️</i><i style="animation-delay:3.8s">✨</i></div>
-          <div class="hq-earn" style="left:52%;top:44.5%"><b style="animation-delay:.9s"></b><i style="animation-delay:.7s">✨</i><i style="animation-delay:2.9s">⌨️</i></div>
-          <div class="hq-earn" style="left:61.5%;top:44.5%"><b style="animation-delay:3.2s"></b><i style="animation-delay:1.4s">♪</i><i style="animation-delay:3.3s">✨</i></div>
+          <div class="hq-seat" style="left:43%;top:21.8%">
+            <span class="scr"></span><span class="tap"><i></i><i></i><i></i><i></i></span>
+            <i class="fly" style="animation-delay:0s">✨</i><i class="fly" style="animation-delay:1.7s">⌨️</i>
+          </div>
+          <div class="hq-seat" style="left:33%;top:37.2%">
+            <span class="scr"></span><span class="tap"><i></i><i></i><i></i><i></i></span>
+            <i class="fly" style="animation-delay:.6s">⌨️</i><i class="fly" style="animation-delay:2.3s">✨</i>
+          </div>
+          <div class="hq-seat" style="left:26.5%;top:47.6%"><span class="scr"></span><span class="tap"><i></i><i></i><i></i><i></i></span><i class="fly" style="animation-delay:.2s">⌨️</i><i class="fly" style="animation-delay:2.6s">✨</i></div>
+          <div class="hq-seat" style="left:34%;top:47.6%"><span class="scr"></span><span class="tap"><i></i><i></i><i></i><i></i></span><i class="fly" style="animation-delay:1.1s">✨</i><i class="fly" style="animation-delay:3.1s">♪</i></div>
+          <div class="hq-seat" style="left:41%;top:47.6%"><span class="scr"></span><span class="tap"><i></i><i></i><i></i><i></i></span><i class="fly" style="animation-delay:1.9s">⌨️</i><i class="fly" style="animation-delay:3.6s">✨</i></div>
+          <div class="hq-seat" style="left:52%;top:47.6%"><span class="scr"></span><span class="tap"><i></i><i></i><i></i><i></i></span><i class="fly" style="animation-delay:.8s">✨</i><i class="fly" style="animation-delay:2.9s">⌨️</i></div>
+          <div class="hq-seat" style="left:61.5%;top:47.6%"><span class="scr"></span><span class="tap"><i></i><i></i><i></i><i></i></span><i class="fly" style="animation-delay:1.4s">♪</i><i class="fly" style="animation-delay:3.3s">✨</i></div>
+        </div>
+
+        <div class="hq-parts" id="hqParts" aria-hidden="true">
+          <i style="left:38.6%;top:31.4%;animation-delay:.2s">💡</i>
+          <i style="left:26.5%;top:42.4%;animation-delay:1.1s">📄</i>
+          <i style="left:34%;top:42.4%;animation-delay:2.3s">✨</i>
+          <i style="left:41%;top:42.4%;animation-delay:3.2s">✈️</i>
+          <i style="left:52%;top:42.4%;animation-delay:1.7s">💳</i>
+          <i style="left:61.5%;top:42.4%;animation-delay:.7s">☀️</i>
         </div>
 
         <div class="hq-bub" id="hqBubA" style="left:46%;top:11.5%">브리핑 정리 중!</div>
@@ -1341,13 +1438,6 @@
         <button class="badge" data-key="brief" data-short="☀️ 브리핑" aria-pressed="false" style="left:82%;top:33.5%">☀️ 브리핑/일정</button>
         <button class="badge" data-key="lounge" data-short="☕ 라운지" aria-pressed="false" style="left:26%;top:73%">☕ 라운지</button>
         </div><!-- /hq-stage -->
-
-        <div class="hq-floors hq-only" id="hqFloors" role="group" aria-label="층별 보기">
-          <button class="fl" type="button" data-floor="all" aria-pressed="true">🏢 전체</button>
-          <button class="fl" type="button" data-floor="3F" aria-pressed="false">3F 👑</button>
-          <button class="fl" type="button" data-floor="2F" aria-pressed="false">2F 🐾</button>
-          <button class="fl" type="button" data-floor="1F" aria-pressed="false">1F ☕</button>
-        </div>
 
         <button class="wx-pill" id="wxPill" type="button" aria-label="서울 실시간 날씨 새로고침">🌐 서울 날씨 확인 중</button>
         <button class="hq-mail" id="hqMail" type="button" aria-label="미니 우체통 — 오늘 브리핑 보기">📮<span class="n"></span></button>
@@ -1970,6 +2060,7 @@
     var t = THEMES[key];
     state.theme = key;
     mapWrap.setAttribute('data-theme', key);
+    if(hqFloors) hqFloors.classList.toggle('on', key === 'hq3f');
     setMapImg(t.img, t.alt);
     badges.forEach(function(b){
       if(!b.dataset.full) b.dataset.full = b.textContent;
