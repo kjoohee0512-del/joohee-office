@@ -1291,7 +1291,7 @@
           <button class="opt" type="button" data-bgm="off" aria-pressed="true">🔇 끔</button>
           <button class="opt" type="button" data-bgm="jazz" aria-pressed="false">☕ 카페 재즈</button>
         </div>
-        <p class="deco-hint" id="bgmHint">아이폰은 무음 모드를 꺼 두셔야 소리가 나요 — 버튼을 누르면 바로 재생돼요.</p>
+        <p class="deco-hint" id="bgmHint">아이폰 무음 모드에서도 소리가 나요 — 버튼을 한 번 누르면 잔잔한 카페 재즈가 흘러요.</p>
       </div>
 
       <div class="deco-group">
@@ -1880,6 +1880,8 @@
 
 <div class="toast" id="toast"></div>
 
+<audio id="bgmAudio" loop playsinline preload="auto" src="./assets/jazz-loop.mp3"></audio>
+
 <script>
 (function(){
   "use strict";
@@ -2347,149 +2349,44 @@
     setDist();
   }
 
-  /* ---------- cafe jazz bgm (Web Audio, no files) ---------- */
+  /* ---------- cafe jazz bgm — MP3 루프를 <audio>로 (iOS 무음 모드에서도 재생) ---------- */
   var bgm = (function(){
-    var AC = window.AudioContext || window.webkitAudioContext;
-    var ctx = null, master = null, room = null;
-    var mode = 'off', timer = null, nextTime = 0, step = 0;
-    var voices = [];
-
-    var PROG = [
-      { piano:[62,65,69,72,76], bass:[38,41,45,48] },  /* Dm9  */
-      { piano:[59,62,65,69,72], bass:[43,47,50,53] },  /* G13  */
-      { piano:[60,64,67,71,74], bass:[36,40,43,47] },  /* Cmaj9 */
-      { piano:[57,61,64,67,70], bass:[45,49,52,55] }   /* A7b9 */
-    ];
-    var PATTERN = [0,2,4,3,1,4,2,3];
-    var EIGHTH = 0.42;
-
-    function ensure(){
-      if(ctx){
-        if(ctx.state === 'suspended'){ try{ ctx.resume(); }catch(e){} }
-        return ctx;
-      }
-      if(!AC) return null;
+    var el = document.getElementById('bgmAudio');
+    var mode = 'off', failed = false;
+    if(el){
+      el.loop = true;
+      el.setAttribute('playsinline', '');
+      el.setAttribute('webkit-playsinline', '');
+      try{ el.volume = 1; }catch(e){}
+    }
+    function play(){
+      if(!el) return false;
       try{
-        ctx = new AC();
-        master = ctx.createGain();
-        master.gain.value = 0.0001;
-        master.connect(ctx.destination);
-        room = ctx.createDelay(0.6);
-        room.delayTime.value = 0.19;
-        var fb = ctx.createGain(); fb.gain.value = 0.16;
-        var wet = ctx.createGain(); wet.gain.value = 0.18;
-        room.connect(fb); fb.connect(room); room.connect(wet); wet.connect(master);
-      }catch(e){ ctx = null; return null; }
-      return ctx;
+        el.muted = false;
+        var pr = el.play();
+        if(pr && pr.catch){ pr.catch(function(){ failed = true; }); }
+        return true;
+      }catch(e){ failed = true; return false; }
     }
-
-    function rhodes(t, midi, vel, dur){
-      var f = 440 * Math.pow(2, (midi - 69) / 12);
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.1 * vel, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      var lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = 2400;
-      lp.Q.value = 0.35;
-      var o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = f;
-      var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2; o2.detune.value = 6;
-      var o3 = ctx.createOscillator(); o3.type = 'triangle'; o3.frequency.value = f * 3; o3.detune.value = -7;
-      var g2 = ctx.createGain(); g2.gain.value = 0.26;
-      var g3 = ctx.createGain(); g3.gain.value = 0.07;
-      o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
-      g.connect(lp);
-      lp.connect(master);
-      if(room) lp.connect(room);
-      var end = t + dur + 0.08;
-      o1.start(t); o2.start(t); o3.start(t);
-      o1.stop(end); o2.stop(end); o3.stop(end);
-      voices.push(o1, o2, o3);
-      if(voices.length > 240) voices.splice(0, 120);
-    }
-
-    function bass(t, midi, dur){
-      var f = 440 * Math.pow(2, (midi - 69) / 12);
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.13, t + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      var lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = 440;
-      var o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = f;
-      var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f;
-      o1.connect(g); o2.connect(g); g.connect(lp); lp.connect(master);
-      var end = t + dur + 0.06;
-      o1.start(t); o2.start(t);
-      o1.stop(end); o2.stop(end);
-      voices.push(o1, o2);
-    }
-
-    function playStep(t, s){
-      var bar = Math.floor(s / 8) % 4;
-      var ch = PROG[bar];
-      var pos = s % 8;
-      var idx = PATTERN[pos];
-      var midi = ch.piano[idx] + ((s % 16 === 7) ? 12 : 0);
-      rhodes(t, midi, 0.5 + Math.random() * 0.45, 2.1 + Math.random() * 0.7);
-      if(pos === 0){
-        rhodes(t, ch.piano[1], 0.2, 2.6);
-        rhodes(t, ch.piano[2], 0.18, 2.5);
-        rhodes(t, ch.piano[3], 0.16, 2.4);
-      }
-      if(pos % 2 === 0){
-        bass(t + Math.random() * 0.012, ch.bass[pos / 2], 0.78);
-      }
-    }
-
-    function tick(){
-      if(!ctx || mode === 'off') return;
-      var horizon = ctx.currentTime + 0.7;
-      var guard = 0;
-      while(nextTime < horizon && guard < 24){
-        playStep(nextTime, step);
-        nextTime += EIGHTH;
-        step++;
-        guard++;
-      }
-    }
-
-    function start(){
-      var c = ensure();
-      if(!c) return false;
-      clearInterval(timer);
-      step = 0;
-      nextTime = c.currentTime + 0.12;
-      tick();
-      timer = setInterval(tick, 120);
-      master.gain.cancelScheduledValues(c.currentTime);
-      master.gain.setTargetAtTime(1, c.currentTime, 0.7);
-      return true;
-    }
-
-    function stop(){
-      clearInterval(timer);
-      timer = null;
-      if(ctx && master){
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.16);
-      }
-    }
-
     return {
       set: function(m){
         mode = m;
-        if(m === 'off'){ stop(); return true; }
-        return start();
+        if(!el) return false;
+        if(m === 'off'){
+          try{ el.pause(); }catch(e){}
+          return true;
+        }
+        if(el.readyState === 0){ try{ el.load(); }catch(e){} }
+        return play();
       },
       mode: function(){ return mode; },
       info: function(){
-        return { mode: mode, state: ctx ? ctx.state : null, gain: master ? master.gain.value : 0, voices: voices.length };
+        return { mode: mode, src: el ? el.getAttribute('src') : null,
+                 paused: el ? el.paused : null, time: el ? Math.round(el.currentTime * 100) / 100 : null,
+                 ready: el ? el.readyState : null, failed: failed };
       },
-      suspend: function(){ if(ctx && ctx.state === 'running'){ try{ ctx.suspend(); }catch(e){} } },
-      resume: function(){ if(ctx && ctx.state === 'suspended' && mode !== 'off'){ try{ ctx.resume(); }catch(e){} } }
+      suspend: function(){ if(el && !el.paused){ try{ el.pause(); }catch(e){} } },
+      resume: function(){ if(el && mode !== 'off' && el.paused){ play(); } }
     };
   })();
 
