@@ -452,7 +452,7 @@
     mix-blend-mode:screen;
   }
   @keyframes spin{to{transform:rotate(360deg);}}
-  .wx-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF6D8;
+  .wx-stars > i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF6D8;
     box-shadow:0 0 7px 2px rgba(255,246,216,.85);animation:twinkle 3.2s ease-in-out infinite;}
   .wx-cloudy .haze{
     position:absolute;inset:0;mix-blend-mode:screen;opacity:.9;
@@ -708,6 +708,8 @@
     border-color:#6B4406!important;
   }
   .map-wrap:not([data-theme="hq3f"]) .badge-ceo{display:none!important;}
+
+  .map-wrap[data-theme="hq3f"] .badge{font-size:8.3px;padding:4px 6px;}
 
   /* ⑦ 살짝 입체 틸트 */
   .map-card{perspective:900px;}
@@ -1121,15 +1123,15 @@
 
         <div class="hq-banner" id="hqBanner" aria-live="polite"></div>
 
-        <button class="badge badge-ceo" data-key="ceo" aria-pressed="false" style="left:44.5%;top:10.5%">👑 주희 사장실</button>
-        <button class="badge" data-key="hq" aria-pressed="true" style="left:54%;top:12.5%">🎯 지휘실</button>
-        <button class="badge" data-key="board" aria-pressed="false" style="left:16%;top:23%">🏛️ 대회의실</button>
-        <button class="badge" data-key="career" aria-pressed="false" style="left:16%;top:43%">💼 커리어/구직</button>
-        <button class="badge" data-key="clean" aria-pressed="false" style="left:45.5%;top:43%">🧹 디지털 대청소</button>
-        <button class="badge" data-key="travel" aria-pressed="false" style="left:24%;top:33.5%">✈️ 여행/숙소</button>
-        <button class="badge" data-key="billing" aria-pressed="false" style="left:78.5%;top:43%">💳 구독/생활행정</button>
-        <button class="badge" data-key="brief" aria-pressed="false" style="left:82%;top:33.5%">☀️ 브리핑/일정</button>
-        <button class="badge" data-key="lounge" aria-pressed="false" style="left:26%;top:73%">☕ 라운지</button>
+        <button class="badge badge-ceo" data-key="ceo" data-short="👑 사장실" aria-pressed="false" style="left:44.5%;top:10.5%">👑 주희 사장실</button>
+        <button class="badge" data-key="hq" data-short="🎯 지휘실" aria-pressed="true" style="left:54%;top:12.5%">🎯 지휘실</button>
+        <button class="badge" data-key="board" data-short="🏛️ 대회의실" aria-pressed="false" style="left:16%;top:23%">🏛️ 대회의실</button>
+        <button class="badge" data-key="career" data-short="💼 커리어" aria-pressed="false" style="left:16%;top:43%">💼 커리어/구직</button>
+        <button class="badge" data-key="clean" data-short="🧹 대청소" aria-pressed="false" style="left:45.5%;top:43%">🧹 디지털 대청소</button>
+        <button class="badge" data-key="travel" data-short="✈️ 여행" aria-pressed="false" style="left:24%;top:33.5%">✈️ 여행/숙소</button>
+        <button class="badge" data-key="billing" data-short="💳 구독" aria-pressed="false" style="left:78.5%;top:43%">💳 구독/생활행정</button>
+        <button class="badge" data-key="brief" data-short="☀️ 브리핑" aria-pressed="false" style="left:82%;top:33.5%">☀️ 브리핑/일정</button>
+        <button class="badge" data-key="lounge" data-short="☕ 라운지" aria-pressed="false" style="left:26%;top:73%">☕ 라운지</button>
       </div>
 
       <div class="detail open" id="detail">
@@ -1712,11 +1714,17 @@
       emoji:'🏢', name:'주희 사옥',
       img:'./assets/map-hq3f.jpg',
       alt:'눈 내리는 유럽 거리의 3층 겨울 사옥: 3층 주희 사장실에 옆모습으로 앉은 주희님, 2층 시바견 뚜뚜의 지휘실과 동물 친구들의 책상, 1층 essential; 재즈 스크린과 라운지, 오른쪽 유리 엘리베이터',
-      badges:{ceo:[44.5,10.5],hq:[29.5,31.4],board:[44.5,31.4],brief:[60,31.4],career:[22,54.7],clean:[39.5,54.7],billing:[58,54.7],travel:[24,75.3],lounge:[40,75.3]}
+      badges:{ceo:[44.5,10.5],hq:[26,31],board:[47,31],brief:[67,31],career:[17.5,54.4],clean:[38,54.4],billing:[57,54.4],travel:[15.5,74.6],lounge:[32,74.6]}
     }
   };
   var THEME_STORE = 'joohee-office-theme-v2';
   THEMES.wood.img = mapImg.getAttribute('src');
+
+  function roParticle(word){
+    var c = word.charCodeAt(word.length - 1);
+    if(c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) ? '으로' : '로';
+    return '로';
+  }
 
   function applyTheme(key, announce){
     if(!THEMES[key]) key = 'wood';
@@ -1737,6 +1745,8 @@
       mapImg.setAttribute('alt', t.alt);
     }
     badges.forEach(function(b){
+      if(!b.dataset.full) b.dataset.full = b.textContent;
+      b.textContent = (key === 'hq3f' && b.dataset.short) ? b.dataset.short : b.dataset.full;
       var pos = t.badges[b.dataset.key];
       if(pos){
         b.style.left = pos[0] + '%';
@@ -1756,7 +1766,7 @@
       hideBanner();
     }
     setTilt(0, 0, false);
-    if(announce) toast(t.emoji + ' ' + t.name + '로 바꿨어요' + (key === 'hq3f' ? ' — 3층 주희 사장실이에요 👑' : ''));
+    if(announce) toast(t.emoji + ' ' + t.name + roParticle(t.name) + ' 바꿨어요' + (key === 'hq3f' ? ' — 3층 주희 사장실이에요 👑' : ''));
   }
 
   themeOpts.forEach(function(o){
