@@ -936,6 +936,16 @@
     12%{opacity:.9;}
     100%{transform:translateY(130px);opacity:0;}
   }
+  /* 비 오는 날 — 방 창밖은 빗줄기로 */
+  .map-wrap.wx-rain .rf-snow i{
+    width:1.6px!important;height:9px!important;border-radius:2px;
+    animation-name:rfRain!important;animation-duration:1.15s!important;
+  }
+  @keyframes rfRain{
+    0%{transform:translateY(-14px);opacity:0;}
+    14%{opacity:.75;}
+    100%{transform:translateY(130px);opacity:0;}
+  }
   .rf-note{position:absolute;font-size:9px;line-height:1;color:#FFE7B8;font-style:normal;
     text-shadow:0 0 6px rgba(255,200,120,.85);opacity:0;animation:rfNote 4.6s ease-out infinite;}
   @keyframes rfNote{
