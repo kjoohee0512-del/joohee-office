@@ -14,8 +14,13 @@
 </head>
 <body>
   <div class="row">
-    <div class="col"><div class="lbl">390 × 844</div><iframe id="f390" src="./index.html?p=390" width="390" height="844"></iframe></div>
-    <div class="col"><div class="lbl">430 × 844</div><iframe id="f430" src="./index.html?p=430" width="430" height="844"></iframe></div>
+    <div class="col"><div class="lbl">390 × 844</div><iframe id="f390" src="./index.html" width="390" height="844"></iframe></div>
+    <div class="col"><div class="lbl">430 × 844</div><iframe id="f430" src="./index.html" width="430" height="844"></iframe></div>
   </div>
+<script>
+  var v = Date.now();
+  document.getElementById('f390').src = './index.html?d=' + v;
+  document.getElementById('f430').src = './index.html?d=' + (v + 1);
+</script>
 </body>
 </html>
