@@ -323,6 +323,16 @@
     box-shadow:0 5px 13px rgba(109,76,61,.24);
   }
   .chip.deco-chip .eq{font-size:9px;animation:pulse 1.8s infinite;border-radius:50%;}
+  .chip.asmr-chip{
+    background:linear-gradient(160deg,#EDF8F2,#D8EEE3);
+    color:#2F6B52;border-color:#C6E3D4;cursor:pointer;
+    box-shadow:0 2px 6px rgba(58,120,90,.12);
+  }
+  .chip.asmr-chip[aria-pressed="true"]{
+    background:linear-gradient(160deg,#3F8F6B,#2E7154);color:#F4FFF9;border-color:#2E7154;
+    box-shadow:0 5px 13px rgba(38,96,72,.26);
+  }
+  .chip.asmr-chip .eq{font-size:9px;animation:pulse 1.8s infinite;border-radius:50%;}
 
   .deco{
     background:linear-gradient(165deg,#FFFFFF 0%, #FFFAF1 100%);
@@ -870,7 +880,6 @@
   .map-wrap.room-view .hq-parts,
   .map-wrap.room-view .hq-bub,
   .map-wrap.room-view .hq-guard,
-  .map-wrap.room-view .hq-elev,
   .map-wrap.room-view .hq-liftcar,
   .map-wrap.room-view .hq-lift,
   .map-wrap.room-view .hq-guest,
@@ -1023,20 +1032,7 @@
   }
   .hq-stage{position:absolute;left:0;top:0;width:100%;height:auto;z-index:1;}
 
-  /* ⑤ 엘리베이터 층 표시기 · 깜짝 손님 */
-  .hq-elev{
-    position:absolute;left:76.2%;top:33.6%;transform:translate(-50%,-50%);z-index:6;
-    display:flex;flex-direction:column;gap:1px;padding:2.5px 3px;border-radius:4px;
-    background:rgba(14,10,8,.6);border:1px solid rgba(255,203,128,.48);
-    box-shadow:0 0 9px rgba(255,178,84,.26), inset 0 0 5px rgba(255,190,100,.16);
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    cursor:pointer;
-  }
-  .hq-elev i{cursor:pointer;}
-  .hq-elev i{font-style:normal;font-size:6px;font-weight:800;letter-spacing:-.1px;line-height:1.55;
-    color:#F2D8A6;opacity:.4;padding:0 2px;border-radius:2px;text-align:center;transition:all .3s;}
-  .hq-elev i.on{opacity:1;color:#2A1607;background:linear-gradient(180deg,#FFE9AE,#F0B14E);
-    box-shadow:0 0 6px rgba(255,196,90,.75);}
+  /* ⑤ 엘리베이터 카 · 깜짝 손님 (전면 층수 표시는 2026-11-29에 뺐다) */
   .hq-liftcar{
     position:absolute;left:82%;top:85.5%;width:10px;height:13px;margin:-6px 0 0 -5px;z-index:5;
     border-radius:3px;background:linear-gradient(180deg,#FFF0C4,#F3B45E);
@@ -1550,9 +1546,6 @@
           <span class="tag" id="hqGuardTag">🐶 순찰 중 · 1F</span>
         </div>
 
-        <div class="hq-elev hq-only" id="hqElev" aria-hidden="true">
-          <i data-fl="4F">4F</i><i data-fl="3F">3F</i><i data-fl="2F">2F</i><i data-fl="1F" class="on">1F</i>
-        </div>
         <div class="hq-liftcar hq-only" id="hqLiftCar" aria-hidden="true"></div>
         <button class="hq-lift" id="hqLift" type="button" aria-label="엘리베이터 — 깜짝 손님 부르기"></button>
         <div class="hq-guest" id="hqGuest" aria-hidden="true">
@@ -1725,6 +1718,7 @@
         <button class="chip live" id="motionChip" aria-pressed="true">✨ 움직임 ON<span class="pulse"></span></button>
         <button class="chip live" id="bubbleChip" aria-pressed="true">💬 말풍선 ON</button>
         <button class="chip deco-chip" id="decoChip" aria-pressed="false">🎨 공간 꾸미기</button>
+        <button class="chip asmr-chip" id="asmrChip" aria-pressed="false" aria-label="층별 ASMR 사운드 켜기/끄기">🎧 ASMR OFF</button>
         <span class="chip green">🟢 2개 루틴 가동</span>
         <span class="chip">👥 뚜뚜 외 5파트</span>
       </div>
@@ -1777,14 +1771,23 @@
       </div>
 
       <div class="deco-group">
-        <div class="deco-label">⑤ 사옥 하루 <span style="font-weight:600;color:var(--muted)">— 🏢 주희 사옥에서 보여요</span></div>
+        <div class="deco-label">⑤ 층별 ASMR <span style="font-weight:600;color:var(--muted)">— 지금 보는 층 소리</span></div>
+        <div class="seg" id="asmrSeg" role="group" aria-label="층별 ASMR 사운드">
+          <button class="opt" type="button" data-asmr="off" aria-pressed="true">🔇 끔</button>
+          <button class="opt" type="button" data-asmr="on" aria-pressed="false">🎧 켬</button>
+        </div>
+        <p class="deco-hint" id="asmrHint">1F는 에스프레소 머신, 2F는 키보드 소리(순찰 중엔 조용한 심야 사무실), 3F는 빗소리·벽시계, 4F는 모닥불 소리예요. 층을 바꾸면 그 층 소리로 자동 전환돼요. (아이폰은 <b>무음 모드</b>를 끄고 들려 주세요.)</p>
+      </div>
+
+      <div class="deco-group">
+        <div class="deco-label">⑥ 사옥 하루 <span style="font-weight:600;color:var(--muted)">— 🏢 주희 사옥에서 보여요</span></div>
         <div class="seg" id="hqSeg" role="group" aria-label="사옥 하루 미리보기">
           <button class="opt" type="button" data-hq="auto" aria-pressed="true">🕒 자동</button>
           <button class="opt" type="button" data-hq="work" aria-pressed="false">☀️ 근무</button>
           <button class="opt" type="button" data-hq="commute" aria-pressed="false">🛗 출근</button>
           <button class="opt" type="button" data-hq="patrol" aria-pressed="false">🔦 순찰</button>
         </div>
-        <p class="deco-hint">자동은 서울 시간으로 06:30 출근 · 20:00~05:59 순찰이에요. 엘리베이터를 콕 누르면 손님이 와요. 밤에도 <b>☀️ 근무</b>를 누르면 일하는 모습을 볼 수 있어요.</p>
+        <p class="deco-hint">자동은 서울 시간으로 평일 06:30 출근 · 평일 20:00~05:59 및 주말 순찰이에요. 엘리베이터를 콕 누르면 손님이 와요. 밤·주말에도 <b>☀️ 근무</b>를 누르면 일하는 모습을 볼 수 있어요.</p>
       </div>
     </section>
 
@@ -2188,6 +2191,7 @@
 <div class="toast" id="toast"></div>
 
 <audio id="bgmAudio" loop playsinline preload="auto" src="./assets/jazz-xmas.mp3"></audio>
+<audio id="asmrAudio" loop playsinline preload="none"></audio>
 
 <script>
 (function(){
@@ -2754,7 +2758,8 @@
                  ready: el ? el.readyState : null, failed: failed };
       },
       suspend: function(){ if(el && !el.paused){ try{ el.pause(); }catch(e){} } },
-      resume: function(){ if(el && mode !== 'off' && el.paused){ play(); } }
+      resume: function(){ if(el && mode !== 'off' && el.paused){ play(); } },
+      volume: function(v){ if(el){ try{ el.volume = (v === undefined ? 1 : v); }catch(e){} } }
     };
   })();
 
@@ -2774,11 +2779,123 @@
     if(mapWrap) mapWrap.classList.toggle('bgm-on', cur !== 'off');
   }
 
+  /* ---------- 층별 ASMR — 짧은 MP3 루프를 <audio>로 (아이폰도 같은 방식) ---------- */
+  var ASMR_SRC = {
+    '1F': './assets/asmr-1f.mp3',
+    '2F': './assets/asmr-2f.mp3',
+    '2F-night': './assets/asmr-2f-night.mp3',
+    '3F': './assets/asmr-3f.mp3',
+    '4F': './assets/asmr-4f.mp3'
+  };
+  var ASMR_LABEL = {
+    '1F': '☕ 1F 카페 — 에스프레소 머신',
+    '2F': '⌨️ 2F 오피스 — 키보드 타자',
+    '2F-night': '🌙 2F 심야 — 조용한 사무실',
+    '3F': '🌧️ 3F 사장실 — 빗소리 · 벽시계',
+    '4F': '🔥 4F 루프탑 — 모닥불 · 밤바람'
+  };
+  var asmrChip = $('asmrChip');
+  var asmrOpts = Array.prototype.slice.call(document.querySelectorAll('#asmrSeg .opt'));
+  var asmr = (function(){
+    var el = document.getElementById('asmrAudio');
+    var on = false, curKey = '', failed = false, onFail = null;
+    if(el){
+      el.loop = true;
+      el.preload = 'auto';
+      el.setAttribute('playsinline', '');
+      el.setAttribute('webkit-playsinline', '');
+      try{ el.volume = 0.62; }catch(e){}
+    }
+    function keyNow(){
+      var f = state.floor;
+      var patrol = state.hqPhase === 'patrol';
+      if(f === 'all') return patrol ? '2F-night' : '1F';   /* 전체 보기 — 낮엔 1층 카페, 퇴근 뒤엔 조용한 밤 사옥 */
+      if(f === '2F' && patrol) return '2F-night';
+      if(ASMR_SRC[f]) return f;
+      return patrol ? '3F' : '1F';
+    }
+    function fail(){
+      failed = true;
+      if(onFail){ try{ onFail(); }catch(e){} }
+    }
+    function play(){
+      if(!el || !on) return false;
+      var k = keyNow(), src = ASMR_SRC[k];
+      if(!src) return false;
+      if(src !== el.getAttribute('src')){
+        curKey = k;
+        el.setAttribute('src', src);
+      }
+      try{
+        var pr = el.play();          /* iOS: ASMR 버튼 클릭(제스처) 안에서 바로 play() */
+        if(pr && pr.then){ pr.then(function(){ failed = false; }).catch(function(){ fail(); }); }
+        return true;
+      }catch(e){ fail(); return false; }
+    }
+    return {
+      set: function(v){
+        on = !!v;
+        if(!on){ try{ el.pause(); }catch(e){} }
+        else { play(); }
+        return on;
+      },
+      sync: function(){
+        if(!on || !el) return;
+        if(keyNow() !== curKey || el.paused) play();
+      },
+      on: function(){ return on; },
+      key: function(){ return keyNow(); },
+      label: function(){ return ASMR_LABEL[keyNow()] || ''; },
+      src: function(){ return el ? el.getAttribute('src') : null; },
+      onFail: function(fn){ onFail = fn; },
+      suspend: function(){ if(el && !el.paused){ try{ el.pause(); }catch(e){} } },
+      resume: function(){ if(on && el && el.paused){ play(); } },
+      info: function(){
+        return { on: on, key: keyNow(), src: el ? el.getAttribute('src') : null,
+                 paused: el ? el.paused : null, time: el ? Math.round(el.currentTime * 100) / 100 : null,
+                 ready: el ? el.readyState : null, failed: failed, label: ASMR_LABEL[keyNow()] || '' };
+      }
+    };
+  })();
+
+  function paintAsmr(){
+    var v = asmr.on();
+    if(asmrChip){
+      asmrChip.setAttribute('aria-pressed', v ? 'true' : 'false');
+      asmrChip.innerHTML = v ? '🎧 ASMR ON<span class="eq">♪</span>' : '🎧 ASMR OFF';
+    }
+    asmrOpts.forEach(function(o){
+      o.setAttribute('aria-pressed', o.dataset.asmr === (v ? 'on' : 'off') ? 'true' : 'false');
+    });
+    bgm.volume(v ? 0.45 : 1);   /* ASMR 켜지면 재즈를 살짝 낮춰 겹친다 */
+  }
+  function toggleAsmr(){
+    var v = asmr.set(!asmr.on());
+    paintAsmr();
+    toast(v ? '🎧 ' + asmr.label() + ' 소리를 켰어요 — 층을 바꾸면 그 층 소리로 전환돼요'
+            : '🎧 ASMR 소리를 껐어요');
+  }
+  if(asmrChip) asmrChip.addEventListener('click', toggleAsmr);
+  asmrOpts.forEach(function(o){
+    o.addEventListener('click', function(){
+      var v = o.dataset.asmr === 'on';
+      if(v === asmr.on()) return;
+      asmr.set(v);
+      paintAsmr();
+      toast(v ? '🎧 ' + asmr.label() + ' 소리를 켰어요' : '🎧 ASMR 소리를 껐어요');
+    });
+  });
+  asmr.onFail(function(){
+    paintAsmr();
+    toast('🔊 소리가 안 나오면 아이폰 무음 모드를 끄고 볼륨을 올려 주세요');
+  });
+
   /* ---------- 🏢 주희 사옥 — 하루 루틴 · 명패 · 엘리베이터 · 소품 ---------- */
   var HQ_STORE = 'joohee-office-hq-v1';
   var HQ_FLOOR_TOP = { '1F': 85.5, '2F': 64, '3F': 42, '4F': 20.5 };
   var hqOpts = Array.prototype.slice.call(document.querySelectorAll('#hqSeg .opt'));
-  var hqElev = $('hqElev');
+  var hqElev = null;              /* 전면 엘리베이터 옆 층수 표시(4F/3F/2F/1F)는 2026-11-29에 뺐다 */
+  var hqFloorNow = '1F';          /* paintElev가 기억하는 현재 층 (디버그용) */
   var hqLiftCar = $('hqLiftCar');
   var hqBanner = $('hqBanner');
   var hqGuest = $('hqGuest');
@@ -2793,20 +2910,23 @@
 
   function seoulClock(){
     try{
-      var p = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(new Date());
+      var p = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', weekday:'short', hour12:false }).formatToParts(new Date());
       var o = {};
-      p.forEach(function(x){ if(x.type === 'hour' || x.type === 'minute') o[x.type] = x.value; });
-      return { h: parseInt(o.hour, 10) % 24, m: parseInt(o.minute, 10) || 0 };
+      p.forEach(function(x){ if(x.type === 'hour' || x.type === 'minute' || x.type === 'weekday') o[x.type] = x.value; });
+      var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday);
+      if(wd < 0){ wd = new Date().getDay(); }
+      return { h: parseInt(o.hour, 10) % 24, m: parseInt(o.minute, 10) || 0, wd: wd, weekend: (wd === 0 || wd === 6) };
     }catch(e){
-      var d = new Date();
-      return { h: d.getHours(), m: d.getMinutes() };
+      var d = new Date(), w = d.getDay();
+      return { h: d.getHours(), m: d.getMinutes(), wd: w, weekend: (w === 0 || w === 6) };
     }
   }
   function hqPhaseNow(){
     var t = seoulClock();
-    if(t.h >= 20 || t.h < 6) return 'patrol';
-    if(t.h === 6 && t.m < 30) return 'open';
-    return 'work';
+    if(t.weekend) return 'patrol';              /* 토·일은 종일 퇴근 · 경비 순찰 */
+    if(t.h >= 20 || t.h < 6) return 'patrol';    /* 평일 20:00~05:59 순찰 */
+    if(t.h === 6 && t.m < 30) return 'open';     /* 평일 06:00~06:29 개점 준비 */
+    return 'work';                               /* 평일 06:30~19:59 근무 */
   }
   function isBirthday(){
     if(BDAY_FORCE) return true;
@@ -2826,6 +2946,7 @@
     });
   }
   function paintElev(floor){
+    hqFloorNow = floor || '1F';
     if(!hqElev) return;
     Array.prototype.forEach.call(hqElev.children, function(el){
       el.classList.toggle('on', el.dataset.fl === floor);
@@ -2920,6 +3041,7 @@
       if(isRoom){ stopPatrol(); } else { startPatrol(); }
     }
     sizeMap();
+    asmr.sync();
     return f;
   }
   floorBtns.forEach(function(b){
@@ -2934,16 +3056,7 @@
       else if(f === '1F') toast('☕ 1층 카페 라운지 — 크리스마스 재즈가 흐르는 곳');
     });
   });
-  if(hqElev){
-    hqElev.addEventListener('click', function(e){
-      var el = e.target && e.target.closest ? e.target.closest('i[data-fl]') : null;
-      if(!el || state.theme !== 'hq3f') return;
-      var f = el.dataset.fl;
-      if(!roomOf(f)) return;
-      applyFloor(state.floor === f ? 'all' : f, true);
-      store(FLOOR_STORE, state.floor);
-    });
-  }
+  /* 전면 엘리베이터 옆 층수 표시는 2026-11-29에 뺐다 — 층 이동은 위의 4F/3F/2F/1F 버튼으로 한다 */
 
   /* ---- 3D 경비 뚜뚜 순찰 (1F → 2F → 3F → 2F → 1F) ---- */
   var hqGuard = $('hqGuard');
@@ -3196,6 +3309,7 @@
       hideBanner();
     }
     mapWrap.classList.toggle('bday', isBirthday());
+    asmr.sync();
     return phase;
   }
   hqOpts.forEach(function(o){
@@ -3213,7 +3327,7 @@
       } else if(state.hqPhase === 'patrol') {
         toast('🐶 뚜뚜 야간 순찰 중 · 엘리베이터 타고 1~4층을 돌아요 🔦');
       } else {
-        toast('🕒 서울 시간에 맞춰 움직여요 (06:30 출근)');
+        toast('🕒 서울 시간에 맞춰 움직여요 — 평일 06:30 출근 · 평일 밤·주말은 순찰');
       }
     });
   });
@@ -3459,16 +3573,15 @@
   paintCount();
 
   /* ---------- init ---------- */
-  var savedTime = store(TIME_STORE);
-  if(savedTime === 'day' || savedTime === 'night') state.timeMode = savedTime;
-  var savedWx = store(WX_STORE);
-  if(savedWx === 'clear' || savedWx === 'rain' || savedWx === 'snow') state.wxMode = savedWx;
+  /* 앱을 새로 열 때는 시간 · 날씨 · 사옥 하루가 항상 '자동'으로 시작한다.
+     (수동 버튼은 지금 화면에서 미리 보는 용도 — 다시 열면 auto) */
+  state.timeMode = 'auto';
+  state.wxMode = 'auto';
+  state.hqMode = 'auto';
   paintTimeOpts();
   paintWxOpts();
 
   var savedTheme = store(THEME_STORE);
-  var savedHq = store(HQ_STORE);
-  if(savedHq === 'work' || savedHq === 'commute' || savedHq === 'patrol' || savedHq === 'auto') state.hqMode = savedHq;
   applyTheme(THEMES[savedTheme] ? savedTheme : 'wood', false);
   applyHq(false);
   (function(){
@@ -3487,6 +3600,7 @@
   buildParticles();
   applyScene();
   paintBgm();
+  paintAsmr();
   fetchWeather(false);
 
   setTimeout(setDist, 80);
@@ -3503,8 +3617,10 @@
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){
       bgm.suspend();
+      asmr.suspend();
     } else {
       bgm.resume();
+      asmr.resume();
       applyScene();
       if(Date.now() - state.lastFetch > 600000) fetchWeather(false);
     }
@@ -3517,7 +3633,7 @@
     audio: function(){ return bgm.info(); },
     hq: function(mode){
       if(mode){ state.hqMode = mode; store(HQ_STORE, mode); applyHq(true); }
-      return { mode: state.hqMode, phase: state.hqPhase, floor: hqElev ? (hqElev.querySelector('i.on') || {}).textContent : null };
+      return { mode: state.hqMode, phase: state.hqPhase, floor: hqFloorNow };
     },
     floor: function(f){ if(f) applyFloor(f, false); return state.floor; },
     sizeMap: function(){ sizeMap(); return { h: mapWrap.style.height, w: mapWrap.clientWidth }; },
@@ -3535,6 +3651,7 @@
     },
     guest: function(){ showGuest(); },
     bday: function(v){ BDAY_FORCE = !!v; mapWrap.classList.toggle('bday', isBirthday()); return BDAY_FORCE; },
+    asmr: function(v){ if(v !== undefined){ asmr.set(!!v); paintAsmr(); } return asmr.info(); },
     tilt: function(x, y){ setTilt(x || 0, y || 0, false); }
   };
 })();
