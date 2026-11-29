@@ -726,6 +726,25 @@
   }
   .map-wrap[data-theme="hq3f"].hq-patrol .hq-patrol-veil{opacity:1;}
   .map-wrap[data-theme="hq3f"].hq-patrol .night-warm{opacity:.38;}
+  /* 낮 순찰 — 낮 빈 사무실 이미지를 덜어내지 않게, 밤처럼 어둡게 덮지 않고 햇살 톤만 가볍게 */
+  .map-wrap[data-theme="hq3f"]:not(.is-night).hq-patrol .hq-patrol-veil{
+    opacity:.72;
+    mix-blend-mode:soft-light;
+    background:linear-gradient(180deg,
+      rgba(120,158,214,.42) 0%,rgba(132,170,220,.34) 6%,
+      rgba(255,236,196,.18) 26%,rgba(206,224,246,.16) 44%,
+      rgba(255,232,188,.18) 66%,rgba(196,218,244,.22) 84%,
+      rgba(108,144,200,.34) 92%,rgba(96,132,192,.40) 100%);
+  }
+  .map-wrap[data-theme="hq3f"]:not(.is-night).hq-patrol .hq-patrol-veil:after{
+    background:radial-gradient(ellipse at 50% 50%, rgba(255,226,160,.30) 0%, rgba(255,210,130,0) 74%);
+  }
+  /* 낮에는 실내등 대신 햇살이 스며든 톤만 살짝 */
+  .map-wrap[data-theme="hq3f"]:not(.is-night) .map-img{filter:saturate(1.04) brightness(1.01);}
+  .map-wrap[data-theme="hq3f"]:not(.is-night):before{filter:blur(22px) saturate(1.04) brightness(.92);}
+  .map-wrap[data-theme="hq3f"]:not(.is-night):after{
+    background:linear-gradient(180deg,rgba(255,250,236,.10) 0%,rgba(255,250,236,0) 18%,rgba(255,250,236,0) 82%,rgba(24,44,80,.18) 100%);
+  }
   .hq-offwork{
     position:absolute;left:56%;top:46.3%;z-index:4;pointer-events:none;
     font-size:7.2px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;
@@ -2357,7 +2376,11 @@
       emoji:'🏢', name:'주희 사옥',
       img:'./assets/map-hq4f.jpg',
       imgEmpty:'./assets/map-hq4f-empty.jpg',
+      imgDay:'./assets/map-hq3f-day.jpg',
+      imgDayEmpty:'./assets/map-hq3f-day-empty.jpg',
       alt:'눈 내리는 유럽 거리의 4층 겨울 사옥: 4층 별빛 루프탑 테라스(난로·망원경·눈사람), 3층 주희 사장실에 옆모습으로 앉은 주희님, 2층 시바견 뚜뚜의 지휘실과 동물 친구들의 책상, 1층 essential; 재즈 스크린과 라운지, 오른쪽 유리 엘리베이터(4F까지)',
+      altDay:'맑고 화창한 겨울 낮 유럽 거리의 4층 사옥: 4층 루프탑 테라스(난로·망원경·눈사람), 3층 주희 사장실에 앉은 주희님, 2층 시바견 뚜뚜의 지휘실과 동물 친구들의 책상, 1층 essential; 재즈 스크린과 라운지, 오른쪽 유리 엘리베이터(4F까지)',
+      altDayEmpty:'비서들이 퇴근한 맑은 겨울 낮의 4층 사옥: 4층 루프탑 테라스, 3층 사장실의 주희님, 텅 빈 2층 사무실 책상들, 1층 재즈 라운지, 오른쪽 유리 엘리베이터(4F까지)',
       badges:{ceo:[64,40],roof:[30,19],hq:[30,46.5],board:[57,46.5],brief:[68,46.5],career:[20,52.2],clean:[33,52.2],billing:[46,52.2],travel:[59,52.2],lounge:[30,80]},
       rooms:{
         '4F':{
@@ -2437,13 +2460,32 @@
     fitMap();
   }
 
+  /* 사옥 지도 이미지 고르기 — 낮에는 화창한 낮 버전, 밤에는 별빛 밤 버전
+     (순찰 = 비서들 퇴근 → 빈 사무실 이미지) */
+  function hqImgSet(phase, night){
+    var t = THEMES.hq3f;
+    var isNight = (night === undefined) ? !!state.night : !!night;
+    var patrol = ((phase || state.hqPhase) === 'patrol');
+    if(isNight){
+      return { src:(patrol && t.imgEmpty) ? t.imgEmpty : t.img, alt:t.alt };
+    }
+    return {
+      src:patrol ? (t.imgDayEmpty || t.imgEmpty) : (t.imgDay || t.img),
+      alt:patrol ? (t.altDayEmpty || t.alt) : (t.altDay || t.alt)
+    };
+  }
+  function paintHqMap(){
+    var set = hqImgSet(state.hqPhase);
+    setMapImg(set.src, set.alt);
+  }
+
   function applyTheme(key, announce){
     if(!THEMES[key]) key = 'wood';
     var t = THEMES[key];
     state.theme = key;
     mapWrap.setAttribute('data-theme', key);
     if(hqFloors) hqFloors.classList.toggle('on', key === 'hq3f');
-    setMapImg(t.img, t.alt);
+    if(key === 'hq3f'){ paintHqMap(); } else { setMapImg(t.img, t.alt); }
     badges.forEach(function(b){
       if(!b.dataset.full) b.dataset.full = b.textContent;
       b.textContent = (key === 'hq3f' && b.dataset.short) ? b.dataset.short : b.dataset.full;
@@ -2650,6 +2692,8 @@
     var night = computeNight();
     state.night = night;
     mapWrap.classList.toggle('is-night', night);
+    /* 낮/밤이 바뀌면 사옥 지도도 낮 버전 ↔ 밤 버전으로 갈아입다 */
+    if(state.theme === 'hq3f' && state.floor === 'all') paintHqMap();
     var kind = currentKind();
     mapWrap.classList.remove('wx-snow','wx-rain','wx-sun','wx-stars','wx-cloudy');
     if(kind === 'rain') mapWrap.classList.add('wx-rain');
@@ -3036,7 +3080,7 @@
         var rm = THEMES.hq3f.rooms[f];
         setMapImg(rm.img, rm.alt);
       } else {
-        setMapImg(state.hqPhase === 'patrol' ? THEMES.hq3f.imgEmpty : THEMES.hq3f.img, THEMES.hq3f.alt);
+        paintHqMap();
       }
     }
     floorBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.floor === f ? 'true' : 'false'); });
@@ -3298,7 +3342,7 @@
         var rm = THEMES.hq3f.rooms[state.floor];
         setMapImg(rm.img, rm.alt);
       } else {
-        setMapImg(phase === 'patrol' ? THEMES.hq3f.imgEmpty : THEMES.hq3f.img, THEMES.hq3f.alt);
+        paintHqMap();
       }
     }
     paintRoomNote();
