@@ -1685,7 +1685,7 @@
             <i class="rf-note" style="left:78%;top:47%;animation-delay:3.1s">♬</i>
             <i class="rf-note" style="left:85%;top:52%;animation-delay:1.7s">♪</i>
             <div class="rf-puff" style="left:23.6%;top:47.4%"><i style="animation-delay:0s"></i><i style="animation-delay:1.1s"></i><i style="animation-delay:2.2s"></i><i style="animation-delay:3.3s"></i></div>
-            <button class="room-prop" type="button" data-say="🎵 턴테이블 — 크리스마스 캐럴을 틀어볼까요?" data-bgm="jazz" style="left:82%;top:51%">🎵</button>
+            <button class="room-prop" type="button" data-say="🎵 턴테이블 — 크리스마스 캐럴을 틀어볼까요?" data-bgm="xmas" style="left:82%;top:51%">🎵</button>
             <button class="room-prop" type="button" data-say="☕ 에스프레소 한 잔 내렸어요" style="left:14%;top:46.6%">☕</button>
             <button class="room-prop" type="button" data-say="🎻 콘트라베이스가 웅웅 울려요" style="left:91%;top:58%">🎻</button>
           </div>
@@ -1759,7 +1759,7 @@
           <button class="opt theme-opt" type="button" data-theme="xmas" aria-pressed="false"><span class="thumb" data-thumb="xmas"></span><span class="nm">🎄 크리스마스</span></button>
           <button class="opt theme-opt" type="button" data-theme="cafe" aria-pressed="false"><span class="thumb" data-thumb="cafe"></span><span class="nm">☕ 모던 카페</span></button>
           <button class="opt theme-opt" type="button" data-theme="sakura" aria-pressed="false"><span class="thumb" data-thumb="sakura"></span><span class="nm">🌸 벚꽃 창가</span></button>
-          <button class="opt theme-opt wide" type="button" data-theme="hq3f" aria-pressed="false"><span class="thumb" data-thumb="hq3f"></span><span class="nm">🏢 주희 사옥<span class="sm">4층 루프탑 · 주희 사장실 &amp; essential; 재즈</span></span><span class="newtag">NEW</span></button>
+          <button class="opt theme-opt wide" type="button" data-theme="hq3f" aria-pressed="false"><span class="thumb" data-thumb="hq3f"></span><span class="nm">🏢 주희 사옥<span class="sm">4층 루프탑 · 주희 사장실</span></span><span class="newtag">NEW</span></button>
         </div>
       </div>
 
@@ -1786,9 +1786,10 @@
         <div class="deco-label">④ 카페 BGM</div>
         <div class="seg" id="bgmSeg" role="group" aria-label="배경음악">
           <button class="opt" type="button" data-bgm="off" aria-pressed="true">🔇 끔</button>
-          <button class="opt" type="button" data-bgm="jazz" aria-pressed="false">🎄 크리스마스 재즈</button>
+          <button class="opt" type="button" data-bgm="cafe" aria-pressed="false">☕ 카페 재즈</button>
+          <button class="opt" type="button" data-bgm="xmas" aria-pressed="false">🎄 크리스마스 재즈</button>
         </div>
-        <p class="deco-hint" id="bgmHint">버튼을 한 번 누르면 잔잔한 크리스마스 캐럴 재즈가 흘러요. (아이폰은 <b>무음 모드</b>가 켜져 있으면 소리가 안 들려요 — 옆면 스위치를 끄고 볼륨을 올려 주세요.)</p>
+        <p class="deco-hint" id="bgmHint">‘☕ 카페 재즈’가 기본이에요 — 버튼을 한 번 누르면 실제 연주 음원이 잔잔하게 흘러요. ‘🎄 크리스마스 재즈’로 바꿀 수 있어요. (아이폰은 <b>무음 모드</b>가 켜져 있으면 소리가 안 들려요 — 옆면 스위치를 끄고 볼륨을 올려 주세요.)</p>
       </div>
 
       <div class="deco-group">
@@ -2204,14 +2205,15 @@
 
   <p class="footer">
     <b>뚜뚜</b> · 주희님 전용 비서실<br>
-        민감 정보 없이 만든 공개용 대시보드예요 · 자세한 내용은 뚜뚜에게 물어봐 주세요
+        민감 정보 없이 만든 공개용 대시보드예요 · 자세한 내용은 뚜뚜에게 물어봐 주세요<br>
+    <span style="opacity:.65;font-size:10px">BGM — United States Air Force Band ‘Airmen of Note’ 실제 연주 (퍼블릭 도메인)</span>
   </p>
 
 </div>
 
 <div class="toast" id="toast"></div>
 
-<audio id="bgmAudio" loop playsinline preload="auto" src="./assets/jazz-xmas.mp3"></audio>
+<audio id="bgmAudio" loop playsinline preload="auto" src="./assets/jazz-cafe.mp3"></audio>
 <audio id="asmrAudio" loop playsinline preload="none"></audio>
 
 <script>
@@ -2761,10 +2763,14 @@
     setDist();
   }
 
-  /* ---------- cafe jazz bgm — MP3 루프를 <audio>로 (iOS 무음 모드에서도 재생) ---------- */
+  /* ---------- cafe jazz bgm — 실제 연주 MP3 루프를 <audio>로 (iOS 무음 모드에서도 재생) ---------- */
+  var BGM_SRC = {
+    cafe: './assets/jazz-cafe.mp3',
+    xmas: './assets/jazz-xmas.mp3'
+  };
   var bgm = (function(){
     var el = document.getElementById('bgmAudio');
-    var mode = 'off', failed = false, onFail = null;
+    var mode = 'off', track = 'cafe', failed = false, onFail = null;
     if(el){
       el.loop = true;
       el.preload = 'auto';
@@ -2776,6 +2782,14 @@
       failed = true;
       mode = 'off';
       if(onFail){ try{ onFail(); }catch(e){} }
+    }
+    function load(t){
+      if(!el || !BGM_SRC[t]) return;
+      track = t;
+      if(el.getAttribute('src') === BGM_SRC[t]) return;
+      try{ el.pause(); }catch(e){}
+      el.setAttribute('src', BGM_SRC[t]);
+      try{ el.load(); }catch(e){}
     }
     function play(){
       if(!el) return false;
@@ -2790,18 +2804,21 @@
     }
     return {
       set: function(m){
-        mode = m;
-        if(!el) return false;
         if(m === 'off'){
-          try{ el.pause(); }catch(e){}
+          mode = 'off';
+          if(el){ try{ el.pause(); }catch(e){} }
           return true;
         }
+        if(!BGM_SRC[m]) return false;
+        mode = m;
+        load(m);
         return play();
       },
       onFail: function(fn){ onFail = fn; },
       mode: function(){ return mode; },
+      track: function(){ return track; },
       info: function(){
-        return { mode: mode, src: el ? el.getAttribute('src') : null,
+        return { mode: mode, track: track, src: el ? el.getAttribute('src') : null,
                  paused: el ? el.paused : null, time: el ? Math.round(el.currentTime * 100) / 100 : null,
                  ready: el ? el.readyState : null, failed: failed };
       },
@@ -3476,8 +3493,10 @@
         var ok = bgm.set(m);
         if(!ok){
           toast('이 브라우저에서는 소리를 켤 수 없어요');
-        } else if(m === 'jazz'){
-          toast('🎄 크리스마스 재즈를 틀었어요 — 잔잔하게 흘러요');
+        } else if(m === 'cafe'){
+          toast('☕ 카페 재즈를 틀었어요 — 잔잔하게 흘러요');
+        } else if(m === 'xmas'){
+          toast('🎄 크리스마스 재즈를 틀었어요 — 따뜻하게 흘러요');
         }
       }
       paintBgm();
@@ -3488,11 +3507,11 @@
   Array.prototype.forEach.call(document.querySelectorAll('.room-prop'), function(btn){
     btn.addEventListener('click', function(e){
       if(e && e.stopPropagation) e.stopPropagation();
-      if(btn.dataset.bgm === 'jazz'){
-        var on = bgm.mode() !== 'jazz';
-        bgm.set(on ? 'jazz' : 'off');
+      if(btn.dataset.bgm === 'xmas'){
+        var on = bgm.mode() !== 'xmas';
+        bgm.set(on ? 'xmas' : 'off');
         paintBgm();
-        toast(on ? '🎵 essential; WINTER JAZZ — 크리스마스 재즈를 틀었어요' : '🔇 음악을 잠시 껐어요');
+        toast(on ? '🎵 턴테이블 — 크리스마스 재즈를 틀었어요' : '🔇 음악을 잠시 껐어요');
         return;
       }
       if(btn.dataset.say) toast(btn.dataset.say);
