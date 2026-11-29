@@ -2815,6 +2815,7 @@
       return patrol ? '3F' : '1F';
     }
     function fail(){
+      if(failed) return;   /* 같은 실패로 알림을 반복하지 않는다 */
       failed = true;
       if(onFail){ try{ onFail(); }catch(e){} }
     }
