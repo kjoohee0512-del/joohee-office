@@ -1776,7 +1776,7 @@
           <button class="opt" type="button" data-asmr="off" aria-pressed="true">🔇 끔</button>
           <button class="opt" type="button" data-asmr="on" aria-pressed="false">🎧 켬</button>
         </div>
-        <p class="deco-hint" id="asmrHint">1F는 에스프레소 머신, 2F는 키보드 소리(순찰 중엔 조용한 심야 사무실), 3F는 빗소리·벽시계, 4F는 모닥불 소리예요. 층을 바꾸면 그 층 소리로 자동 전환돼요. (아이폰은 <b>무음 모드</b>를 끄고 들려 주세요.)</p>
+        <p class="deco-hint" id="asmrHint">1F는 에스프레소 머신, 2F는 키보드 소리(순찰 중엔 조용한 심야 사무실), 3F는 빗소리·벽시계, 4F는 모닥불 소리예요. 층을 바꾸면 그 층 소리로 자동 전환되고, 전체 보기에서는 1층 카페(퇴근 뒤엔 조용한 밤 사옥) 소리가 나요. (아이폰은 <b>무음 모드</b>를 끄고 들려 주세요.)</p>
       </div>
 
       <div class="deco-group">
@@ -2818,6 +2818,12 @@
       failed = true;
       if(onFail){ try{ onFail(); }catch(e){} }
     }
+    function labelNow(){
+      if(state.floor === 'all'){
+        return state.hqPhase === 'patrol' ? '🏢 사옥 전체 — 조용한 밤 앰비언스' : '☕ 1F 카페 — 에스프레소 머신';
+      }
+      return ASMR_LABEL[keyNow()] || '';
+    }
     function play(){
       if(!el || !on) return false;
       var k = keyNow(), src = ASMR_SRC[k];
@@ -2845,7 +2851,7 @@
       },
       on: function(){ return on; },
       key: function(){ return keyNow(); },
-      label: function(){ return ASMR_LABEL[keyNow()] || ''; },
+      label: function(){ return labelNow(); },
       src: function(){ return el ? el.getAttribute('src') : null; },
       onFail: function(fn){ onFail = fn; },
       suspend: function(){ if(el && !el.paused){ try{ el.pause(); }catch(e){} } },
@@ -2853,7 +2859,7 @@
       info: function(){
         return { on: on, key: keyNow(), src: el ? el.getAttribute('src') : null,
                  paused: el ? el.paused : null, time: el ? Math.round(el.currentTime * 100) / 100 : null,
-                 ready: el ? el.readyState : null, failed: failed, label: ASMR_LABEL[keyNow()] || '' };
+                 ready: el ? el.readyState : null, failed: failed, label: labelNow() };
       }
     };
   })();
